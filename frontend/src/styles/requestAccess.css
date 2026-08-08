@@ -1,0 +1,188 @@
+:root {
+    --request-min-width: 1440px;
+    --request-min-height: 720px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.request-page {
+    width: 100%;
+    min-width: var(--request-min-width);
+
+    height: 100vh;
+    height: 100dvh;
+    min-height: var(--request-min-height);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #eef4f8 100%);
+    overflow: visible;
+}
+
+.request-card {
+    width: 100%;
+    max-width: 520px;
+    background: white;
+    padding: 24px 34px;
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .12);
+    position: relative;
+    
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.back-button {
+    position: absolute;
+    left: 25px;
+    top: 25px;
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #053b5c;
+    font-weight: 700;
+}
+
+.request-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef7e3;
+    color: #86b51f;
+    flex-shrink: 0; /* Prevents Safari from compressing the icon circle shape */
+}
+
+.request-card h1 {
+    text-align: center;
+    font-size: 28px;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.request-card p {
+    text-align: center;
+    color: #475569;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.request-input {
+    height: 44px;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 18px;
+    background: white;
+}
+
+.request-input svg {
+    color: #64748b;
+    flex-shrink: 0; /* Prevents input icons from breaking structure on small screens */
+}
+
+.request-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: transparent;
+    line-height: normal; /* Forces Safari to vertically center internal text correctly */
+    padding: 0;
+}
+
+.request-submit {
+    margin-top: 6px;
+    height: 44px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, #a6ce39, #8db91d);
+    transition: transform .3s ease, background .3s ease;
+    
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.request-submit:hover {
+    transform: translateY(-2px);
+}
+
+.request-upload {
+    border: 2px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .3s, background .3s;
+    color: #334155;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    transform: translateZ(0); /* Triggers GPU layer to fix Safari dashed border flickering */
+}
+
+.request-upload svg {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 2px;
+    flex-shrink: 0;
+}
+
+.request-upload h4 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.request-upload p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.request-upload small {
+    font-size: 11px;
+    margin: 0;
+}
+
+.request-upload:hover {
+    border-color: #a6ce39;
+    background: #f8fcf1;
+}
+
+.request-upload svg {
+    color: #075f86;
+}
+
+.request-upload label {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.request-upload input {
+    display: none;
+}
+
+/* Removed layout-changing width-based media queries to preserve
+   desktop canvas. Keep only height-based adjustments elsewhere. */

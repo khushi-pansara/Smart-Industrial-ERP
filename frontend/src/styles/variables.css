@@ -1,0 +1,45 @@
+:root {
+  /* ========================================
+     INDUSTRYCONNECT - GLOBAL DESIGN TOKENS
+     ======================================== */
+
+  /* Brand Colors */
+  --erp-navy: #021626;
+  --erp-blue: #053b5c;
+  --erp-green: #a6ce39;
+
+  /* Background Colors */
+  --erp-light: #f8fafc;
+  --erp-white: #ffffff;
+
+  /* Text Colors */
+  --erp-text: #0f172a;
+  --erp-muted: #64748b;
+
+  /* Borders */
+  --erp-border: #e2e8f0;
+
+  /* Status Colors */
+  --erp-success: #16a34a;
+  --erp-danger: #dc2626;
+  --erp-warning: #f97316;
+  --erp-info: #2563eb;
+
+  /* Layout */
+  --erp-sidebar-width: 220px;
+
+  --dashboard-min-width: 1440px;
+  --dashboard-min-height: 900px;
+
+  /* Border Radius */
+  --erp-radius-small: 9px;
+  --erp-radius-medium: 12px;
+  --erp-radius-large: 16px;
+
+  /* Shadow */
+  --erp-card-shadow:
+    0 14px 40px rgba(15, 23, 42, 0.06);
+
+  /* Typography */
+  --erp-font-family: Arial, sans-serif;
+}

@@ -1,0 +1,735 @@
+/* ========================================
+   SHARED ERP LAYOUT
+   Sidebar + Topbar + Main Application Shell
+   ======================================== */
+
+
+/* ========================================
+   APP SHELL
+   ======================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html,
+body {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+body {
+  font-family: var(--erp-font-family, Arial, sans-serif);
+  background: var(--erp-light);
+}
+
+#root,
+.route-stage {
+  width: 100%;
+  min-height: 100%;
+  overflow: visible;
+}
+
+.dashboard-page {
+  width: 100%;
+  min-width: var(--dashboard-min-width);
+  min-height: var(--dashboard-min-height);
+
+  display: grid;
+
+  grid-template-columns:
+    var(--erp-sidebar-width, 220px)
+    minmax(0, 1fr);
+
+  background: var(--erp-light);
+  color: var(--erp-text);
+
+  overflow: visible;
+}
+
+.dashboard-main {
+  min-width: 0;
+
+  background: var(--erp-light);
+}
+
+.page-container {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.dashboard-sidebar {
+  position: relative;
+
+  min-height: 100%;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(2, 22, 38, 0.98),
+      rgba(3, 48, 76, 0.96)
+    );
+
+  color: white;
+
+  padding: 24px 16px 120px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* ========================================
+   BRAND
+   ======================================== */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 34px;
+
+  padding-right: 8px;
+}
+
+.sidebar-logo {
+  width: 36px;
+  height: 36px;
+
+  border: 1.4px solid
+    rgba(166, 206, 57, 0.8);
+
+  border-radius: 11px;
+
+  color: var(--erp-green);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+  display: flex;
+  align-items: baseline;
+
+  gap: 0;
+
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.05;
+
+  white-space: nowrap;
+
+  letter-spacing: -0.01em;
+
+  margin-right: 2px;
+}
+
+.sidebar-brand .brand-primary {
+  color: #f8fafc;
+}
+
+.sidebar-brand .brand-accent {
+  color: var(--erp-green);
+
+  margin-left: 2px;
+}
+
+
+/* ========================================
+   SIDEBAR NAVIGATION
+   ======================================== */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.nav-item {
+  width: 100%;
+
+  min-height: 44px;
+
+  border-radius: 12px;
+
+  padding: 0 12px;
+
+  color: #e2e8f0;
+
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  border: none;
+
+  background: transparent;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-shadow: none;
+}
+
+.nav-item > svg:first-child {
+  flex-shrink: 0;
+
+  margin-left: 0;
+}
+
+.nav-item > svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+.nav-item-label {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+/* ========================================
+   ACTIVE NAVIGATION
+   ======================================== */
+
+.nav-item.active {
+  background:
+    linear-gradient(
+      135deg,
+      #a6ce39,
+      #8ec51d
+    );
+
+  color: #021626;
+}
+
+
+/* ========================================
+   NAVIGATION HOVER
+   ======================================== */
+
+.dashboard-sidebar .nav-item:not(.active):hover,
+.dashboard-sidebar
+  .nav-dropdown-trigger:not(.active):hover {
+  background:
+    rgba(255, 255, 255, 0.07);
+
+  color: #ffffff;
+}
+
+
+/* ========================================
+   DROPDOWN
+   ======================================== */
+
+.nav-dropdown-trigger {
+  border: none;
+
+  background: transparent;
+}
+
+.dropdown-chevron {
+  flex-shrink: 0;
+
+  margin-left: auto;
+
+  transition:
+    transform 0.25s ease;
+}
+
+.dropdown-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.sidebar-dropdown {
+  width: 100%;
+}
+
+.sidebar-submenu {
+  max-height: 0;
+
+  margin-left: 18px;
+
+  padding-left: 14px;
+
+  overflow: hidden;
+
+  border-left:
+    1px solid transparent;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    margin-top 0.25s ease,
+    padding-top 0.25s ease,
+    padding-bottom 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sidebar-submenu.visible {
+  max-height: 390px;
+
+  margin-top: 6px;
+
+  padding-top: 4px;
+  padding-bottom: 7px;
+
+  border-left-color:
+    rgba(166, 206, 57, 0.32);
+
+  opacity: 1;
+
+  visibility: visible;
+}
+
+
+/* ========================================
+   SUBMENU
+   ======================================== */
+
+.submenu-item {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 36px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  padding: 8px 9px;
+
+  background: transparent;
+
+  color: #cbd5e1;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.submenu-item:hover {
+  color: #ffffff;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  transform:
+    translateX(2px);
+}
+
+.dashboard-sidebar .submenu-item,
+.dashboard-sidebar .submenu-item:link,
+.dashboard-sidebar .submenu-item:visited,
+.dashboard-sidebar .submenu-item:active {
+  text-decoration: none;
+}
+
+.submenu-item:focus-visible,
+.nav-dropdown-trigger:focus-visible {
+  outline:
+    2px solid var(--erp-green);
+
+  outline-offset: 2px;
+}
+
+
+/* ========================================
+   SUBMENU DOT
+   ======================================== */
+
+.submenu-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(166, 206, 57, 0.65);
+
+  flex-shrink: 0;
+}
+
+.submenu-item:hover .submenu-dot {
+  background: var(--erp-green);
+}
+
+
+/* ========================================
+   ACTIVE SUBMENU
+   ======================================== */
+
+.submenu-item-active {
+  color: #ffffff;
+
+  background-color: #0f3d2e;
+
+  text-decoration: none;
+}
+
+.submenu-item-active .submenu-dot {
+  background: var(--erp-green);
+}
+
+
+/* ========================================
+   SIDEBAR BADGES
+   ======================================== */
+
+.new-badge,
+.count-badge {
+  margin-left: auto;
+
+  background: var(--erp-green);
+
+  color: #021626;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  padding: 3px 8px;
+}
+
+
+/* ========================================
+   QUICK ACCESS
+   ======================================== */
+
+.quick-access {
+  margin-top: 28px;
+}
+
+.quick-access h4 {
+  font-size: 13px;
+
+  margin-bottom: 12px;
+}
+
+
+/* ========================================
+   QUICK ACCESS BUTTONS + LINKS
+   SAME DESIGN FOR BOTH
+   ======================================== */
+
+.quick-access button,
+.quick-access-link {
+  width: 100%;
+  height: 38px;
+
+  margin-bottom: 9px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.08);
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-shadow: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+/* REMOVE DEFAULT LINK COLORS */
+
+.quick-access-link:link,
+.quick-access-link:visited,
+.quick-access-link:active {
+  color: #ffffff;
+
+  text-decoration: none;
+}
+
+
+/* QUICK ACCESS ICON */
+
+.quick-access button svg,
+.quick-access-link svg {
+  color: var(--erp-green);
+
+  flex-shrink: 0;
+}
+
+
+/* QUICK ACCESS HOVER */
+
+.quick-access button:hover,
+.quick-access-link:hover {
+  background:
+    rgba(255, 255, 255, 0.13);
+
+  color: #ffffff;
+}
+
+
+/* QUICK ACCESS KEYBOARD FOCUS */
+
+.quick-access button:focus-visible,
+.quick-access-link:focus-visible {
+  outline:
+    2px solid var(--erp-green);
+
+  outline-offset: 2px;
+}
+
+
+/* ========================================
+   SIDEBAR USER
+   ======================================== */
+
+.sidebar-user {
+  position: absolute;
+
+  left: 16px;
+  right: 16px;
+
+  bottom: 24px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.12);
+
+  padding-top: 18px;
+}
+
+.user-avatar,
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+
+  background: #4f6fd8;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  font-weight: 900;
+}
+
+.sidebar-user h5 {
+  font-size: 13px;
+}
+
+.sidebar-user p {
+  font-size: 11px;
+
+  color: #cbd5e1;
+}
+
+
+/* ========================================
+   TOPBAR
+   ======================================== */
+
+.dashboard-topbar {
+  height: 62px;
+
+  padding: 0 24px;
+
+  background: white;
+
+  border-bottom:
+    1px solid var(--erp-border);
+
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+/* ========================================
+   TOPBAR BUTTONS
+   ======================================== */
+
+.menu-button,
+.icon-button {
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  color: var(--erp-text);
+}
+
+
+/* ========================================
+   SEARCH
+   ======================================== */
+
+.search-box {
+  width: 360px;
+  height: 38px;
+
+  border:
+    1px solid var(--erp-border);
+
+  border-radius: 12px;
+
+  background: #f8fafc;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 12px;
+}
+
+.search-box input {
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+}
+
+.search-box span {
+  font-size: 11px;
+
+  color: var(--erp-muted);
+}
+
+
+/* ========================================
+   TOPBAR ACTIONS
+   ======================================== */
+
+.topbar-actions {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.icon-button {
+  position: relative;
+}
+
+.icon-button span {
+  position: absolute;
+
+  top: -4px;
+  right: -5px;
+
+  width: 9px;
+  height: 9px;
+
+  background: var(--erp-green);
+
+  border-radius: 50%;
+}
+
+
+/* ========================================
+   PROFILE
+   ======================================== */
+
+.profile-box {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.profile-box h5 {
+  font-size: 13px;
+
+  text-align: right;
+}
+
+.profile-box p {
+  font-size: 11px;
+
+  color: var(--erp-muted);
+
+  text-align: right;
+}

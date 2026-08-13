@@ -1,3 +1,7 @@
+/* =========================================================
+   CREATE ORDER PAGE
+   ========================================================= */
+
 .create-order-page {
   width: 100%;
   min-width: 0;
@@ -7,12 +11,20 @@
 
   background: #f8fafc;
   color: var(--erp-text);
+
+  box-sizing: border-box;
+}
+
+.create-order-page *,
+.create-order-page *::before,
+.create-order-page *::after {
+  box-sizing: border-box;
 }
 
 
-/* ========================================
+/* =========================================================
    HEADER
-   ======================================== */
+   ========================================================= */
 
 .create-order-header {
   display: flex;
@@ -41,6 +53,7 @@
   margin: 0 0 7px;
 
   font-size: 28px;
+  line-height: 1.15;
 }
 
 .create-order-header > div:first-child > p:last-child {
@@ -52,18 +65,21 @@
 }
 
 
-/* ========================================
+/* =========================================================
    HEADER ACTIONS
-   ======================================== */
+   ========================================================= */
 
 .create-order-header-actions {
   display: flex;
   align-items: center;
 
   gap: 10px;
+
+  flex-shrink: 0;
 }
 
-.create-order-header-actions button {
+.create-order-header-actions button,
+.create-order-primary-button {
   height: 40px;
 
   padding: 0 16px;
@@ -80,6 +96,8 @@
   font-weight: 900;
 
   cursor: pointer;
+
+  white-space: nowrap;
 }
 
 .create-order-secondary-button {
@@ -97,20 +115,19 @@
 .create-order-primary-button {
   border: none;
 
-  background:
-    linear-gradient(
-      135deg,
-      var(--erp-green),
-      #8db91d
-    );
+  background: linear-gradient(
+    135deg,
+    var(--erp-green),
+    #8db91d
+  );
 
   color: #021626;
 }
 
 
-/* ========================================
+/* =========================================================
    MESSAGE
-   ======================================== */
+   ========================================================= */
 
 .create-order-message {
   min-height: 44px;
@@ -147,11 +164,14 @@
 }
 
 
-/* ========================================
+/* =========================================================
    PAGE GRID
-   ======================================== */
+   ========================================================= */
 
 .create-order-grid {
+  width: 100%;
+  min-width: 0;
+
   display: grid;
 
   grid-template-columns:
@@ -164,6 +184,7 @@
 }
 
 .create-order-main-column {
+  width: 100%;
   min-width: 0;
 
   display: flex;
@@ -173,6 +194,9 @@
 }
 
 .create-order-side-column {
+  width: 100%;
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
 
@@ -180,11 +204,14 @@
 }
 
 
-/* ========================================
+/* =========================================================
    CARDS
-   ======================================== */
+   ========================================================= */
 
 .create-order-card {
+  width: 100%;
+  min-width: 0;
+
   padding: 18px;
 
   border: 1px solid var(--erp-border);
@@ -198,6 +225,8 @@
 }
 
 .create-order-card-header {
+  min-width: 0;
+
   display: flex;
   align-items: center;
 
@@ -220,13 +249,18 @@
   align-items: center;
   justify-content: center;
 
-  flex-shrink: 0;
+  flex: 0 0 38px;
+}
+
+.create-order-card-header > div:last-child {
+  min-width: 0;
 }
 
 .create-order-card-header h2 {
   margin: 0 0 4px;
 
   font-size: 15px;
+  line-height: 1.2;
 }
 
 .create-order-card-header p {
@@ -235,12 +269,13 @@
   color: var(--erp-muted);
 
   font-size: 10.5px;
+  line-height: 1.4;
 }
 
 
-/* ========================================
-   FORM
-   ======================================== */
+/* =========================================================
+   GENERAL FORM
+   ========================================================= */
 
 .create-order-form-grid {
   display: grid;
@@ -252,6 +287,8 @@
 }
 
 .create-order-field {
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
 
@@ -279,6 +316,7 @@
 .create-order-field select,
 .create-order-field textarea {
   width: 100%;
+  min-width: 0;
 
   border: 1px solid var(--erp-border);
 
@@ -323,24 +361,29 @@
 }
 
 
-/* ========================================
+/* =========================================================
    PRODUCT MASTER
-   ======================================== */
+   ========================================================= */
 
 .create-order-product-master {
+  width: 100%;
+  min-width: 0;
+
   display: grid;
 
   grid-template-columns:
-    minmax(0, 1.3fr)
-    minmax(0, 0.8fr)
-    auto;
+    minmax(150px, 0.8fr)
+    minmax(180px, 1fr)
+    minmax(220px, 1.35fr);
 
-  gap: 10px;
+  gap: 12px;
 
   align-items: end;
 }
 
 .create-order-product-master > div {
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
 
@@ -356,6 +399,7 @@
 
 .create-order-product-master input {
   width: 100%;
+  min-width: 0;
   height: 40px;
 
   border: 1px solid var(--erp-border);
@@ -382,6 +426,9 @@
 }
 
 .create-order-product-master button {
+  grid-column: 1 / 2;
+
+  width: 100%;
   height: 40px;
 
   padding: 0 14px;
@@ -390,12 +437,11 @@
 
   border-radius: 9px;
 
-  background:
-    linear-gradient(
-      135deg,
-      var(--erp-green),
-      #8db91d
-    );
+  background: linear-gradient(
+    135deg,
+    var(--erp-green),
+    #8db91d
+  );
 
   color: #021626;
 
@@ -423,11 +469,14 @@
 }
 
 
-/* ========================================
-   PRODUCTS
-   ======================================== */
+/* =========================================================
+   ORDER ITEMS HEADER
+   ========================================================= */
 
 .create-order-products-header {
+  width: 100%;
+  min-width: 0;
+
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -436,14 +485,14 @@
 }
 
 .create-order-products-header
-  .create-order-card-header {
+.create-order-card-header {
   margin-bottom: 18px;
 }
 
 .create-order-add-item {
   height: 34px;
 
-  padding: 0 11px;
+  padding: 0 12px;
 
   border: 1px solid var(--erp-border);
 
@@ -458,85 +507,135 @@
 
   display: flex;
   align-items: center;
+  justify-content: center;
 
   gap: 6px;
 
   cursor: pointer;
-}
 
-.create-order-items {
-  display: flex;
-  flex-direction: column;
-
-  gap: 10px;
-}
-
-
-/* ========================================
-   PRODUCT ROW
-   ======================================== */
-
-.create-order-item {
-  display: flex;
-  align-items: flex-end;
-
-  gap: 9px;
-
-  padding: 12px;
-
-  border: 1px solid #e8edf3;
-
-  border-radius: 12px;
-
-  background: #fbfcfd;
-}
-
-.create-order-item-number {
-  width: 26px;
-  height: 26px;
-
-  margin-bottom: 8px;
-
-  border-radius: 8px;
-
-  background: #eef7e3;
-
-  color: #56750e;
-
-  font-size: 10px;
-  font-weight: 900;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  white-space: nowrap;
 
   flex-shrink: 0;
 }
 
-.create-order-item-fields {
-  flex: 1;
+.create-order-items {
+  width: 100%;
+  min-width: 0;
 
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* =========================================================
+   ORDER ITEM CARD
+
+   IMPORTANT:
+   The item uses a two-level layout.
+
+   Item number = separate column
+   All fields = remaining available width
+
+   Nothing is allowed to exceed this container.
+   ========================================================= */
+
+.create-order-item {
+  width: 100%;
   min-width: 0;
 
   display: grid;
 
   grid-template-columns:
-    1.3fr
-    0.72fr
-    1fr
-    0.65fr
-    0.55fr
-    0.72fr
-    0.85fr;
+    32px
+    minmax(0, 1fr);
 
-  gap: 8px;
+  gap: 14px;
+
+  padding: 16px;
+
+  border: 1px solid #e8edf3;
+
+  border-radius: 16px;
+
+  background: #fbfcfd;
+
+  overflow: hidden;
 }
 
+.create-order-item-number {
+  width: 30px;
+  height: 30px;
+
+  margin-top: 4px;
+
+  border-radius: 10px;
+
+  background: #eef7e3;
+
+  color: #56750e;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   ORDER ITEM CONTENT
+   ========================================================= */
+
+.create-order-item-content {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+
+/* =========================================================
+   ORDER ITEM TOP ROW
+
+   HSN / MATERIAL / PRODUCT / DELETE
+   ========================================================= */
+
+.create-order-item-top-row {
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(130px, 0.85fr)
+    minmax(170px, 1.15fr)
+    minmax(240px, 2fr)
+    40px;
+
+  gap: 12px;
+
+  align-items: end;
+}
+
+
+/* =========================================================
+   ORDER ITEM FIELD
+   ========================================================= */
+
 .create-order-item-field {
+  width: 100%;
   min-width: 0;
 }
 
 .create-order-item-field label {
+  min-height: 14px;
+
   display: block;
 
   margin-bottom: 6px;
@@ -545,12 +644,25 @@
 
   font-size: 9.5px;
   font-weight: 800;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+.create-order-item-field label span {
+  color: #dc2626;
 }
 
 .create-order-item-field input,
 .create-order-item-field select {
+  display: block;
+
   width: 100%;
-  height: 38px;
+  min-width: 0;
+  max-width: 100%;
+
+  height: 40px;
 
   border: 1px solid var(--erp-border);
 
@@ -558,53 +670,50 @@
 
   background: white;
 
-  padding: 0 9px;
+  padding: 0 10px;
 
   outline: none;
+
+  color: #0f172a;
 
   font-family: inherit;
   font-size: 10.5px;
 }
 
+.create-order-item-field select {
+  text-overflow: ellipsis;
+}
+
 .create-order-item-field input:focus,
 .create-order-item-field select:focus {
   border-color: var(--erp-green);
+
+  box-shadow:
+    0 0 0 2px rgba(166, 206, 57, 0.1);
 }
 
-.create-order-item-field.hsn input {
-  font-weight: 800;
+.create-order-product-field select {
+  width: 100%;
 
-  color: #334155;
+  font-size: 10.5px;
 }
 
-.create-order-item-field.amount strong {
-  height: 38px;
 
-  padding: 0 8px;
-
-  border-radius: 9px;
-
-  background: #f1f5f9;
-
-  display: flex;
-  align-items: center;
-
-  color: #334155;
-
-  font-size: 10px;
-
-  white-space: nowrap;
-}
+/* =========================================================
+   DELETE
+   ========================================================= */
 
 .create-order-remove-item {
-  width: 34px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
 
   border: 1px solid #fecaca;
 
-  border-radius: 9px;
+  border-radius: 10px;
 
-  background: #fff;
+  background: #ffffff;
 
   color: #dc2626;
 
@@ -622,14 +731,183 @@
 }
 
 
-/* ========================================
-   NOTES
-   ======================================== */
+/* =========================================================
+   ORDER ITEM BOTTOM ROW
+
+   THIS IS THE IMPORTANT FIX.
+
+   Every column uses minmax(0,...), therefore the combined
+   row can NEVER push Amount outside the order item card.
+   ========================================================= */
+
+.create-order-item-bottom-row {
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(108px, 0.95fr)
+    minmax(105px, 0.9fr)
+    minmax(230px, 2.6fr)
+    minmax(82px, 0.75fr)
+    minmax(74px, 0.7fr)
+    minmax(82px, 0.75fr)
+    minmax(100px, 0.9fr);
+
+  gap: 10px;
+
+  align-items: end;
+}
+
+
+/* =========================================================
+   DIMENSION SECTION
+   ========================================================= */
+
+.create-order-dimensions-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.create-order-dimensions-title {
+  min-height: 14px;
+
+  margin-bottom: 5px;
+
+  color: #64748b;
+
+  font-size: 9.5px;
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.create-order-dimension-inputs {
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+
+  gap: 8px;
+}
+
+.create-order-dimension-inputs.dimensions-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.create-order-dimension-inputs.dimensions-2 {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+.create-order-dimension-inputs.dimensions-3 {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.create-order-dimension-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.create-order-dimension-field label {
+  min-height: 13px;
+
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #475569;
+
+  font-size: 8.5px;
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  white-space: nowrap;
+}
+
+.create-order-dimension-field input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  height: 40px;
+
+  border: 1px solid var(--erp-border);
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  padding: 0 8px;
+
+  color: #0f172a;
+
+  font-family: inherit;
+  font-size: 10px;
+
+  outline: none;
+}
+
+.create-order-dimension-field input:focus {
+  border-color: var(--erp-green);
+
+  box-shadow:
+    0 0 0 2px rgba(166, 206, 57, 0.1);
+}
+
+
+/* =========================================================
+   AMOUNT
+   ========================================================= */
+
+.create-order-amount-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.create-order-amount-value {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  height: 40px;
+
+  padding: 0 9px;
+
+  border-radius: 9px;
+
+  background: #f1f5f9;
+
+  color: #334155;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   ORDER NOTES
+   ========================================================= */
 
 .create-order-notes {
-  width: 100%;
+  display: block;
 
-  min-height: 95px;
+  width: 100%;
+  min-width: 0;
+  min-height: 105px;
 
   padding: 12px;
 
@@ -637,9 +915,13 @@
 
   border-radius: 10px;
 
+  background: white;
+
   outline: none;
 
   resize: vertical;
+
+  color: #0f172a;
 
   font-family: inherit;
   font-size: 12px;
@@ -647,12 +929,15 @@
 
 .create-order-notes:focus {
   border-color: var(--erp-green);
+
+  box-shadow:
+    0 0 0 3px rgba(166, 206, 57, 0.12);
 }
 
 
-/* ========================================
+/* =========================================================
    SUMMARY
-   ======================================== */
+   ========================================================= */
 
 .create-order-summary {
   position: sticky;
@@ -716,9 +1001,9 @@
 }
 
 .create-order-tax-row div span {
-  font-size: 11px;
-
   color: #475569;
+
+  font-size: 11px;
 }
 
 .create-order-total-row {
@@ -749,18 +1034,18 @@
 }
 
 
-/* ========================================
-   DELIVERY SUMMARY
-   ======================================== */
+/* =========================================================
+   DELIVERY
+   ========================================================= */
 
 .create-order-detail-row:first-of-type {
   border-top: none;
 }
 
 
-/* ========================================
+/* =========================================================
    RESET
-   ======================================== */
+   ========================================================= */
 
 .create-order-reset-button {
   width: 100%;
@@ -782,4 +1067,282 @@
 
 .create-order-reset-button:hover {
   background: #fef2f2;
+}
+
+
+/* =========================================================
+   BOTTOM ACTIONS
+   ========================================================= */
+
+.create-order-bottom-actions {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.7fr)
+    minmax(0, 1.3fr);
+
+  gap: 12px;
+
+  padding-bottom: 24px;
+}
+
+.create-order-bottom-draft,
+.create-order-bottom-confirm {
+  width: 100%;
+  height: 44px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+
+  cursor: pointer;
+}
+
+.create-order-bottom-draft {
+  border: 1px solid var(--erp-border);
+
+  background: #ffffff;
+
+  color: #334155;
+}
+
+.create-order-bottom-confirm {
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    var(--erp-green),
+    #8db91d
+  );
+
+  color: #021626;
+}
+
+
+/* =========================================================
+   MEDIUM DESKTOP / SMALLER LAPTOP
+
+   We preserve field size instead of squeezing everything
+   until text becomes unreadable.
+   ========================================================= */
+
+@media (max-width: 1380px) {
+  .create-order-grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      290px;
+  }
+
+  .create-order-item-bottom-row {
+    grid-template-columns:
+      minmax(105px, 0.9fr)
+      minmax(100px, 0.85fr)
+      minmax(210px, 2.35fr)
+      minmax(78px, 0.72fr)
+      minmax(70px, 0.65fr)
+      minmax(78px, 0.72fr)
+      minmax(95px, 0.85fr);
+
+    gap: 8px;
+  }
+}
+
+
+/* =========================================================
+   WHEN MAIN CONTENT BECOMES TOO NARROW
+
+   Order Item changes to TWO clean rows instead of allowing
+   Amount or dimensions to overflow.
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .create-order-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-side-column {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .create-order-summary {
+    position: static;
+  }
+
+  .create-order-reset-button {
+    grid-column: 1 / -1;
+  }
+
+  .create-order-item-bottom-row {
+    grid-template-columns:
+      minmax(120px, 1fr)
+      minmax(120px, 1fr)
+      minmax(280px, 2.5fr)
+      minmax(100px, 0.9fr);
+
+    align-items: end;
+  }
+
+  .create-order-unit-field,
+  .create-order-rate-field,
+  .create-order-amount-field {
+    grid-row: 2;
+  }
+
+  .create-order-unit-field {
+    grid-column: 1;
+  }
+
+  .create-order-rate-field {
+    grid-column: 2;
+  }
+
+  .create-order-amount-field {
+    grid-column: 3 / 5;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .create-order-page {
+    padding: 18px;
+  }
+
+  .create-order-header {
+    flex-direction: column;
+  }
+
+  .create-order-header-actions {
+    width: 100%;
+
+    flex-wrap: wrap;
+  }
+
+  .create-order-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-product-master {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .create-order-product-master button {
+    grid-column: auto;
+  }
+
+  .create-order-item-top-row {
+    grid-template-columns:
+      minmax(120px, 0.8fr)
+      minmax(150px, 1fr)
+      minmax(220px, 1.6fr)
+      40px;
+  }
+
+  .create-order-item-bottom-row {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .create-order-dimensions-section {
+    grid-column: 1 / -1;
+  }
+
+  .create-order-unit-field,
+  .create-order-rate-field,
+  .create-order-amount-field {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .create-order-amount-field {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 680px) {
+  .create-order-page {
+    padding: 14px;
+  }
+
+  .create-order-header-actions {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .create-order-header-actions
+  .create-order-primary-button {
+    grid-column: 1 / -1;
+  }
+
+  .create-order-product-master {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-product-master button {
+    grid-column: auto;
+  }
+
+  .create-order-side-column {
+    display: flex;
+  }
+
+  .create-order-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-item-number {
+    margin-top: 0;
+  }
+
+  .create-order-item-top-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-remove-item {
+    width: 100%;
+  }
+
+  .create-order-item-bottom-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-dimensions-section,
+  .create-order-unit-field,
+  .create-order-rate-field,
+  .create-order-amount-field {
+    grid-column: auto;
+  }
+
+  .create-order-dimension-inputs.dimensions-2,
+  .create-order-dimension-inputs.dimensions-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-order-bottom-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

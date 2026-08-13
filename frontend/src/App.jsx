@@ -20,13 +20,18 @@ import AllOrdersPage from "./pages/orders/AllOrdersPage";
 import CreateOrderPage from "./pages/orders/CreateOrderPage";
 import ProductionOrdersPage from "./pages/orders/ProductionOrdersPage";
 import DispatchDeliveryPage from "./pages/orders/DispatchDeliveryPage";
+import ExceptionsAfterSalesPage from "./pages/orders/ExceptionsAfterSalesPage";
+import OrderReportsHistoryPage from "./pages/orders/OrderReportsHistoryPage";
 
 function AnimatedRoutes() {
   const location = useLocation();
 
   return (
     <div className="route-stage">
-      <AnimatePresence mode="sync" initial={false}>
+      <AnimatePresence
+        mode="sync"
+        initial={false}
+      >
         <Routes
           location={location}
           key={location.pathname}
@@ -83,6 +88,20 @@ function AnimatedRoutes() {
             <Route
               path="orders/dispatch"
               element={<DispatchDeliveryPage />}
+            />
+
+            <Route
+              path="orders/exceptions"
+              element={
+                <ExceptionsAfterSalesPage />
+              }
+            />
+
+            <Route
+              path="orders/reports"
+              element={
+                <OrderReportsHistoryPage />
+              }
             />
           </Route>
         </Routes>

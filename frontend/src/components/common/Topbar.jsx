@@ -35,7 +35,7 @@ function Topbar() {
         <input
           type="text"
           placeholder="Search for anything..."
-          aria-label="Search IndustryConnect"
+          aria-label="Search PlantAura"
         />
 
         <span>⌘ K</span>

@@ -1,13 +1,15 @@
 const brandConfig = {
   software: {
-    name: "IndustryConnect",
-    shortName: "IC",
+    name: "PlantAura",
+    descriptor: "Connected Industry Platform",
+    shortName: "PA",
+    domain: "plantaura.com",
 
-    supportEmail: "support@industryconnect.com",
-    website: "www.industryconnect.com",
+    supportEmail: "support@plantaura.com",
+    website: "plantaura.com",
 
     copyright:
-      "© 2026 IndustryConnect. All rights reserved.",
+      "© 2026 PlantAura. All rights reserved.",
   },
 
   client: {

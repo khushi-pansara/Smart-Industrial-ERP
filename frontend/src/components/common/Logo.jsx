@@ -2,8 +2,7 @@ import { ShieldCheck } from "lucide-react";
 import brandConfig from "../../config/brandConfig";
 
 function Logo() {
-  const softwareName = brandConfig.software?.name || "IndustryConnect";
-  const brandPrefix = softwareName.replace("Connect", "");
+  const softwareName = brandConfig.software?.name || "PlantAura";
 
   return (
     <div className="sidebar-brand">
@@ -12,8 +11,7 @@ function Logo() {
       </div>
 
       <h2>
-        <span className="brand-primary">{brandPrefix}</span>
-        <span className="brand-accent">Connect</span>
+        <span className="brand-primary">{softwareName}</span>
       </h2>
     </div>
   );

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import brandConfig from "../../config/brandConfig";
 import "../../styles/forgotPassword.css";
 
 function ForgotPasswordPage() {
@@ -45,9 +46,7 @@ function ForgotPasswordPage() {
             <ShieldCheck size={28} />
           </div>
 
-          <h3>
-            Industrial <span>ERP</span>
-          </h3>
+          <h3>PlantAura</h3>
         </div>
 
         <div className="forgot-left-content">
@@ -82,7 +81,7 @@ function ForgotPasswordPage() {
           <div>
             <h5>Need Help?</h5>
             <p>Contact our support team</p>
-            <span>support@industrialerp.com</span>
+            <span>Contact support</span>
           </div>
         </div>
       </section>
@@ -171,7 +170,7 @@ function ForgotPasswordPage() {
         </div>
 
         <div className="forgot-copyright">
-          © 2026 Industrial ERP. All rights reserved.
+          © 2026 PlantAura. All rights reserved.
         </div>
       </section>
     </motion.main>

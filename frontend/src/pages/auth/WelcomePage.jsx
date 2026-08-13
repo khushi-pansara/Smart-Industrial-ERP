@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import brandConfig from "../../config/brandConfig";
 import "../../styles/welcome.css";
 
 function WelcomePage() {
@@ -41,20 +42,20 @@ const handleRequestAccessClick = () => {
         <div className="welcome-left-overlay"></div>
 
         <div className="welcome-brand">
-          <div className="welcome-logo">ERP</div>
+          <div className="welcome-logo">
+            <ShieldCheck size={34} />
+          </div>
 
           <div>
-            <h3>Industrial ERP</h3>
-            <p>Smart. Secure. Simplified.</p>
+            <h3>{brandConfig.software.name}</h3>
+            <p>{brandConfig.software.descriptor}</p>
           </div>
         </div>
 
         <div className="welcome-main-content">
           <h2>Welcome to</h2>
 
-          <h1>
-            Industrial <span>ERP</span>
-          </h1>
+          <h1>{brandConfig.software.name}</h1>
 
           <div className="welcome-green-line"></div>
 
@@ -210,7 +211,7 @@ const handleRequestAccessClick = () => {
         </div>
 
         <div className="welcome-copyright">
-          © 2026 Industrial ERP. All rights reserved.
+          © 2026 PlantAura. All rights reserved.
         </div>
       </section>
     </motion.main>

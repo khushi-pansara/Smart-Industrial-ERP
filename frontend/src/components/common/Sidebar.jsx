@@ -159,7 +159,7 @@ function Sidebar() {
                     }`
                   }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   Order Overview
                 </NavLink>
               )}
@@ -176,7 +176,7 @@ function Sidebar() {
                     }`
                   }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   All Orders
                 </NavLink>
               )}
@@ -193,7 +193,7 @@ function Sidebar() {
                     }`
                   }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   Create Order
                 </NavLink>
               )}
@@ -210,7 +210,7 @@ function Sidebar() {
                     }`
                   }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   Production Orders
                 </NavLink>
               )}
@@ -227,31 +227,43 @@ function Sidebar() {
                     }`
                   }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   Dispatch & Delivery
                 </NavLink>
               )}
 
               {featureConfig.orders
                 .exceptionsAfterSales && (
-                <button
-                  type="button"
-                  className="submenu-item"
+                <NavLink
+                  to="/home/orders/exceptions"
+                  className={({ isActive }) =>
+                    `submenu-item ${
+                      isActive
+                        ? "submenu-item-active"
+                        : ""
+                    }`
+                  }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   Exceptions & After-Sales
-                </button>
+                </NavLink>
               )}
 
               {featureConfig.orders
                 .reportsHistory && (
-                <button
-                  type="button"
-                  className="submenu-item"
+                <NavLink
+                  to="/home/orders/reports"
+                  className={({ isActive }) =>
+                    `submenu-item ${
+                      isActive
+                        ? "submenu-item-active"
+                        : ""
+                    }`
+                  }
                 >
-                  <span className="submenu-dot"></span>
+                  <span className="submenu-dot" />
                   Order Reports & History
-                </button>
+                </NavLink>
               )}
             </div>
           </div>
@@ -263,9 +275,11 @@ function Sidebar() {
             className="nav-item"
           >
             <Factory size={19} />
+
             <span className="nav-item-label">
               Production
             </span>
+
             <ChevronDown size={15} />
           </button>
         )}
@@ -276,9 +290,11 @@ function Sidebar() {
             className="nav-item"
           >
             <Warehouse size={19} />
+
             <span className="nav-item-label">
               Inventory
             </span>
+
             <ChevronDown size={15} />
           </button>
         )}
@@ -289,9 +305,11 @@ function Sidebar() {
             className="nav-item"
           >
             <ShoppingCart size={19} />
+
             <span className="nav-item-label">
               Sales
             </span>
+
             <ChevronDown size={15} />
           </button>
         )}
@@ -302,6 +320,7 @@ function Sidebar() {
             className="nav-item"
           >
             <PackageSearch size={19} />
+
             <span className="nav-item-label">
               Purchase
             </span>
@@ -314,18 +333,21 @@ function Sidebar() {
             className="nav-item"
           >
             <Users size={19} />
+
             <span className="nav-item-label">
               CRM
             </span>
           </button>
         )}
 
-        {featureConfig.reportsAnalytics.enabled && (
+        {featureConfig.reportsAnalytics
+          .enabled && (
           <button
             type="button"
             className="nav-item"
           >
             <FileBarChart size={19} />
+
             <span className="nav-item-label">
               Reports & Analytics
             </span>
@@ -349,7 +371,8 @@ function Sidebar() {
           </button>
         )}
 
-        {featureConfig.notifications.enabled && (
+        {featureConfig.notifications
+          .enabled && (
           <button
             type="button"
             className="nav-item"
@@ -379,7 +402,8 @@ function Sidebar() {
           </button>
         )}
 
-        {featureConfig.userManagement.enabled && (
+        {featureConfig.userManagement
+          .enabled && (
           <button
             type="button"
             className="nav-item"
@@ -392,7 +416,8 @@ function Sidebar() {
           </button>
         )}
 
-        {featureConfig.companyManagement.enabled && (
+        {featureConfig.companyManagement
+          .enabled && (
           <button
             type="button"
             className="nav-item"
@@ -433,7 +458,8 @@ function Sidebar() {
           </button>
         )}
 
-        {featureConfig.reportsAnalytics.enabled && (
+        {featureConfig.reportsAnalytics
+          .enabled && (
           <button type="button">
             <FileBarChart size={16} />
             Generate Report

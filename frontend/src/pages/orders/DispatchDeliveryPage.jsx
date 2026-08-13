@@ -14,28 +14,61 @@ import {
 
 import "../../styles/dispatchDelivery.css";
 
+const availableOrders = {
+  "ORD-2026-186": {
+    customer: "Sharma Industries",
+    product: "PP Rod 50mm",
+    quantity: "5.2 MT",
+  },
+
+  "ORD-2026-183": {
+    customer: "ABC Plastics",
+    product: "PP Sheet 8mm",
+    quantity: "4.1 MT",
+  },
+
+  "ORD-2026-177": {
+    customer: "Prime Polymer",
+    product: "HDPE Rod 75mm",
+    quantity: "6.4 MT",
+  },
+
+  "ORD-2026-170": {
+    customer: "Kohinoor Corp.",
+    product: "Nylon Rod 40mm",
+    quantity: "2.5 MT",
+  },
+};
+
+const createEmptyDispatchForm = () => ({
+  orderNo: "",
+  customer: "",
+  product: "",
+  quantity: "",
+  transporter: "",
+  vehicleNo: "",
+  trackingNo: "",
+  dispatchDate: "",
+  expectedDelivery: "",
+  remarks: "",
+});
+
 function DispatchDeliveryPage() {
   const [dispatchPanelOpen, setDispatchPanelOpen] =
     useState(false);
 
-  const [dispatchForm, setDispatchForm] = useState({
-    orderNo: "",
-    customer: "",
-    product: "",
-    quantity: "",
-    transporter: "",
-    vehicleNo: "",
-    trackingNo: "",
-    dispatchDate: "",
-    expectedDelivery: "",
-    remarks: "",
-  });
+  const [dispatchForm, setDispatchForm] = useState(
+    createEmptyDispatchForm()
+  );
+
+  const [message, setMessage] = useState(null);
 
   const handleRefresh = () => {
     window.location.reload();
   };
 
   const handleOpenDispatch = () => {
+    setMessage(null);
     setDispatchPanelOpen(true);
   };
 
@@ -51,92 +84,71 @@ function DispatchDeliveryPage() {
   };
 
   const selectedOrder = useMemo(() => {
-    const availableOrders = {
-      "ORD-2026-186": {
-        customer: "Sharma Industries",
-        product: "PP Rod 50mm",
-        quantity: "5.2 MT",
-      },
-
-      "ORD-2026-183": {
-        customer: "ABC Plastics",
-        product: "PP Sheet 8mm",
-        quantity: "4.1 MT",
-      },
-
-      "ORD-2026-177": {
-        customer: "Prime Polymer",
-        product: "HDPE Rod 75mm",
-        quantity: "6.4 MT",
-      },
-
-      "ORD-2026-170": {
-        customer: "Kohinoor Corp.",
-        product: "Nylon Rod 40mm",
-        quantity: "2.5 MT",
-      },
-    };
-
-    return availableOrders[dispatchForm.orderNo] || null;
+    return (
+      availableOrders[dispatchForm.orderNo] ||
+      null
+    );
   }, [dispatchForm.orderNo]);
 
   const handleOrderSelection = (orderNo) => {
-    const orderMap = {
-      "ORD-2026-186": {
-        customer: "Sharma Industries",
-        product: "PP Rod 50mm",
-        quantity: "5.2 MT",
-      },
-
-      "ORD-2026-183": {
-        customer: "ABC Plastics",
-        product: "PP Sheet 8mm",
-        quantity: "4.1 MT",
-      },
-
-      "ORD-2026-177": {
-        customer: "Prime Polymer",
-        product: "HDPE Rod 75mm",
-        quantity: "6.4 MT",
-      },
-
-      "ORD-2026-170": {
-        customer: "Kohinoor Corp.",
-        product: "Nylon Rod 40mm",
-        quantity: "2.5 MT",
-      },
-    };
-
-    const order = orderMap[orderNo];
+    const order = availableOrders[orderNo];
 
     setDispatchForm((current) => ({
       ...current,
+
       orderNo,
+
       customer: order?.customer || "",
+
       product: order?.product || "",
+
       quantity: order?.quantity || "",
     }));
   };
 
   const handleSaveDispatch = () => {
     if (!dispatchForm.orderNo) {
-      alert("Please select an order.");
+      setMessage({
+        type: "error",
+        text: "Please select an order before creating the dispatch.",
+      });
+
       return;
     }
 
     if (!dispatchForm.transporter.trim()) {
-      alert("Please enter transporter name.");
+      setMessage({
+        type: "error",
+        text: "Please enter transporter name.",
+      });
+
       return;
     }
 
     if (!dispatchForm.dispatchDate) {
-      alert("Please select dispatch date.");
+      setMessage({
+        type: "error",
+        text: "Please select dispatch date.",
+      });
+
       return;
     }
 
-    const existingDispatches = JSON.parse(
-      localStorage.getItem("industryConnectDispatches") || "[]"
-    );
+    let existingDispatches = [];
+
+    try {
+      existingDispatches = JSON.parse(
+        localStorage.getItem(
+          "plantauraDispatches"
+        ) || "[]"
+      );
+
+      if (!Array.isArray(existingDispatches)) {
+        existingDispatches = [];
+      }
+    } catch {
+      existingDispatches = [];
+    }
 
     const newDispatch = {
       id: `DSP-${Date.now()}`,
@@ -147,33 +159,31 @@ function DispatchDeliveryPage() {
     };
 
     localStorage.setItem(
-      "industryConnectDispatches",
+      "plantauraDispatches",
       JSON.stringify([
         newDispatch,
         ...existingDispatches,
       ])
     );
 
-    setDispatchForm({
-      orderNo: "",
-      customer: "",
-      product: "",
-      quantity: "",
-      transporter: "",
-      vehicleNo: "",
-      trackingNo: "",
-      dispatchDate: "",
-      expectedDelivery: "",
-      remarks: "",
-    });
+    setDispatchForm(
+      createEmptyDispatchForm()
+    );
 
     setDispatchPanelOpen(false);
 
-    alert("Dispatch created successfully.");
+    setMessage({
+      type: "success",
+      text: "Dispatch created successfully.",
+    });
   };
 
   return (
     <div className="dispatch-page">
+      {/* =====================================================
+          HEADER
+          ===================================================== */}
+
       <section className="dispatch-header">
         <div>
           <p className="dispatch-eyebrow">
@@ -183,8 +193,9 @@ function DispatchDeliveryPage() {
           <h1>Dispatch & Delivery</h1>
 
           <p>
-            Manage dispatch readiness, transportation,
-            tracking, delivery status, and POD records.
+            Manage dispatch readiness,
+            transportation, tracking, delivery
+            status, and POD records.
           </p>
         </div>
 
@@ -209,11 +220,45 @@ function DispatchDeliveryPage() {
         </div>
       </section>
 
+      {/* =====================================================
+          MESSAGE
+          ===================================================== */}
+
+      {message && (
+        <div
+          className={`dispatch-message ${message.type}`}
+        >
+          {message.type === "success" ? (
+            <CheckCircle2 size={18} />
+          ) : (
+            <AlertTriangle size={18} />
+          )}
+
+          <span>{message.text}</span>
+
+          <button
+            type="button"
+            onClick={() =>
+              setMessage(null)
+            }
+            aria-label="Close message"
+          >
+            <X size={15} />
+          </button>
+        </div>
+      )}
+
+      {/* =====================================================
+          SUMMARY
+          ===================================================== */}
+
       <section className="dispatch-summary-grid">
         <DispatchSummaryCard
           title="Ready for Dispatch"
           value="18"
-          icon={<PackageCheck size={20} />}
+          icon={
+            <PackageCheck size={20} />
+          }
         />
 
         <DispatchSummaryCard
@@ -234,23 +279,34 @@ function DispatchDeliveryPage() {
           title="Delivered"
           value="46"
           status="delivered"
-          icon={<CheckCircle2 size={20} />}
+          icon={
+            <CheckCircle2 size={20} />
+          }
         />
 
         <DispatchSummaryCard
           title="Delayed"
           value="3"
           status="delayed"
-          icon={<AlertTriangle size={20} />}
+          icon={
+            <AlertTriangle size={20} />
+          }
         />
       </section>
+
+      {/* =====================================================
+          MAIN DASHBOARD
+          ===================================================== */}
 
       <section className="dispatch-main-grid">
         <div className="dispatch-panel dispatch-status-panel">
           <div className="dispatch-panel-header">
             <div>
               <h2>Delivery Status</h2>
-              <p>Current shipment distribution.</p>
+
+              <p>
+                Current shipment distribution.
+              </p>
             </div>
 
             <button type="button">
@@ -304,7 +360,10 @@ function DispatchDeliveryPage() {
           <div className="dispatch-panel-header">
             <div>
               <h2>Today's Dispatches</h2>
-              <p>Shipments planned for today.</p>
+
+              <p>
+                Shipments planned for today.
+              </p>
             </div>
           </div>
 
@@ -334,7 +393,10 @@ function DispatchDeliveryPage() {
           <div className="dispatch-panel-header">
             <div>
               <h2>POD Status</h2>
-              <p>Proof of delivery records.</p>
+
+              <p>
+                Proof of delivery records.
+              </p>
             </div>
           </div>
 
@@ -358,12 +420,20 @@ function DispatchDeliveryPage() {
         </div>
       </section>
 
+      {/* =====================================================
+          TABLE
+          ===================================================== */}
+
       <section className="dispatch-panel dispatch-table-panel">
         <div className="dispatch-panel-header dispatch-table-header">
           <div>
-            <h2>Dispatch & Delivery Records</h2>
+            <h2>
+              Dispatch & Delivery Records
+            </h2>
+
             <p>
-              Track all active and completed shipments.
+              Track all active and completed
+              shipments.
             </p>
           </div>
 
@@ -389,7 +459,9 @@ function DispatchDeliveryPage() {
                 <th>Vehicle</th>
                 <th>LR / Tracking No.</th>
                 <th>Dispatch Date</th>
-                <th>Expected Delivery</th>
+                <th>
+                  Expected Delivery
+                </th>
                 <th>Priority</th>
                 <th>Status</th>
                 <th>POD</th>
@@ -491,19 +563,27 @@ function DispatchDeliveryPage() {
         </div>
       </section>
 
+      {/* =====================================================
+          BOTTOM PANELS
+          ===================================================== */}
+
       <section className="dispatch-bottom-grid">
         <div className="dispatch-panel">
           <div className="dispatch-panel-header">
             <div>
               <h2>Delivery Alerts</h2>
+
               <p>
-                Issues requiring logistics attention.
+                Issues requiring logistics
+                attention.
               </p>
             </div>
           </div>
 
           <DeliveryAlert
-            icon={<AlertTriangle size={17} />}
+            icon={
+              <AlertTriangle size={17} />
+            }
             title="ORD-2026-166 Delivery Delayed"
             detail="Shipment has crossed the expected delivery date."
             status="danger"
@@ -527,9 +607,13 @@ function DispatchDeliveryPage() {
         <div className="dispatch-panel">
           <div className="dispatch-panel-header">
             <div>
-              <h2>Transporter Activity</h2>
+              <h2>
+                Transporter Activity
+              </h2>
+
               <p>
-                Current shipment load by transporter.
+                Current shipment load by
+                transporter.
               </p>
             </div>
           </div>
@@ -560,241 +644,401 @@ function DispatchDeliveryPage() {
         </div>
       </section>
 
-      {dispatchPanelOpen && (
-        <>
-          <div
-            className="dispatch-drawer-backdrop"
-            onClick={handleCloseDispatch}
-          ></div>
+      {/* =====================================================
+          CREATE DISPATCH MODAL
+          ===================================================== */}
 
-          <aside className="dispatch-create-drawer">
-            <div className="dispatch-drawer-header">
+      {dispatchPanelOpen && (
+        <div
+          className="dispatch-modal-backdrop"
+          onClick={handleCloseDispatch}
+        >
+          <div
+            className="dispatch-create-modal"
+            onClick={(event) =>
+              event.stopPropagation()
+            }
+          >
+            {/* MODAL HEADER */}
+
+            <div className="dispatch-modal-header">
               <div>
-                <p>Create Dispatch</p>
-                <h2>Dispatch Details</h2>
+                <p>DISPATCH & DELIVERY</p>
+
+                <h2>Create Dispatch</h2>
+
+                <span>
+                  Create transportation and
+                  delivery details for a ready
+                  customer order.
+                </span>
               </div>
 
               <button
                 type="button"
-                onClick={handleCloseDispatch}
+                onClick={
+                  handleCloseDispatch
+                }
                 aria-label="Close create dispatch"
               >
-                <X size={20} />
+                <X size={19} />
               </button>
             </div>
 
-            <div className="dispatch-drawer-body">
-              <label className="dispatch-form-field">
-                <span>Order Number *</span>
+            {/* MODAL BODY */}
 
-                <select
-                  value={dispatchForm.orderNo}
-                  onChange={(event) =>
-                    handleOrderSelection(
-                      event.target.value
-                    )
-                  }
-                >
-                  <option value="">
-                    Select ready order
-                  </option>
+            <div className="dispatch-modal-body">
+              <div className="dispatch-create-section">
+                <div className="dispatch-create-section-heading">
+                  <div className="dispatch-create-section-icon">
+                    <PackageCheck
+                      size={18}
+                    />
+                  </div>
 
-                  <option value="ORD-2026-186">
-                    ORD-2026-186
-                  </option>
+                  <div>
+                    <h3>
+                      Order Information
+                    </h3>
 
-                  <option value="ORD-2026-183">
-                    ORD-2026-183
-                  </option>
-
-                  <option value="ORD-2026-177">
-                    ORD-2026-177
-                  </option>
-
-                  <option value="ORD-2026-170">
-                    ORD-2026-170
-                  </option>
-                </select>
-              </label>
-
-              <div className="dispatch-form-grid">
-                <label className="dispatch-form-field">
-                  <span>Customer</span>
-
-                  <input
-                    type="text"
-                    value={dispatchForm.customer}
-                    readOnly
-                    placeholder="Auto-filled"
-                  />
-                </label>
-
-                <label className="dispatch-form-field">
-                  <span>Quantity</span>
-
-                  <input
-                    type="text"
-                    value={dispatchForm.quantity}
-                    onChange={(event) =>
-                      handleDispatchChange(
-                        "quantity",
-                        event.target.value
-                      )
-                    }
-                    placeholder="Dispatch quantity"
-                  />
-                </label>
-              </div>
-
-              <label className="dispatch-form-field">
-                <span>Product</span>
-
-                <input
-                  type="text"
-                  value={dispatchForm.product}
-                  readOnly
-                  placeholder="Auto-filled"
-                />
-              </label>
-
-              <label className="dispatch-form-field">
-                <span>Transporter *</span>
-
-                <input
-                  type="text"
-                  value={dispatchForm.transporter}
-                  onChange={(event) =>
-                    handleDispatchChange(
-                      "transporter",
-                      event.target.value
-                    )
-                  }
-                  placeholder="Enter transporter name"
-                />
-              </label>
-
-              <div className="dispatch-form-grid">
-                <label className="dispatch-form-field">
-                  <span>Vehicle Number</span>
-
-                  <input
-                    type="text"
-                    value={dispatchForm.vehicleNo}
-                    onChange={(event) =>
-                      handleDispatchChange(
-                        "vehicleNo",
-                        event.target.value
-                      )
-                    }
-                    placeholder="GJ06AB1234"
-                  />
-                </label>
-
-                <label className="dispatch-form-field">
-                  <span>LR / Tracking No.</span>
-
-                  <input
-                    type="text"
-                    value={dispatchForm.trackingNo}
-                    onChange={(event) =>
-                      handleDispatchChange(
-                        "trackingNo",
-                        event.target.value
-                      )
-                    }
-                    placeholder="Enter LR / tracking"
-                  />
-                </label>
-              </div>
-
-              <div className="dispatch-form-grid">
-                <label className="dispatch-form-field">
-                  <span>Dispatch Date *</span>
-
-                  <input
-                    type="date"
-                    value={dispatchForm.dispatchDate}
-                    onChange={(event) =>
-                      handleDispatchChange(
-                        "dispatchDate",
-                        event.target.value
-                      )
-                    }
-                  />
-                </label>
-
-                <label className="dispatch-form-field">
-                  <span>Expected Delivery</span>
-
-                  <input
-                    type="date"
-                    value={
-                      dispatchForm.expectedDelivery
-                    }
-                    onChange={(event) =>
-                      handleDispatchChange(
-                        "expectedDelivery",
-                        event.target.value
-                      )
-                    }
-                  />
-                </label>
-              </div>
-
-              <label className="dispatch-form-field">
-                <span>Remarks</span>
-
-                <textarea
-                  value={dispatchForm.remarks}
-                  onChange={(event) =>
-                    handleDispatchChange(
-                      "remarks",
-                      event.target.value
-                    )
-                  }
-                  placeholder="Packing, delivery or transporter instructions..."
-                />
-              </label>
-
-              {selectedOrder && (
-                <div className="dispatch-selected-order">
-                  <span>Selected Order</span>
-
-                  <strong>
-                    {selectedOrder.customer}
-                  </strong>
-
-                  <p>
-                    {selectedOrder.product} ·{" "}
-                    {selectedOrder.quantity}
-                  </p>
+                    <p>
+                      Select a ready order.
+                      Customer and product
+                      information will be
+                      filled automatically.
+                    </p>
+                  </div>
                 </div>
-              )}
+
+                <div className="dispatch-modal-form-grid">
+                  <DispatchField
+                    label="Order Number"
+                    required
+                    full
+                  >
+                    <select
+                      value={
+                        dispatchForm.orderNo
+                      }
+                      onChange={(event) =>
+                        handleOrderSelection(
+                          event.target.value
+                        )
+                      }
+                    >
+                      <option value="">
+                        Select ready order
+                      </option>
+
+                      <option value="ORD-2026-186">
+                        ORD-2026-186
+                      </option>
+
+                      <option value="ORD-2026-183">
+                        ORD-2026-183
+                      </option>
+
+                      <option value="ORD-2026-177">
+                        ORD-2026-177
+                      </option>
+
+                      <option value="ORD-2026-170">
+                        ORD-2026-170
+                      </option>
+                    </select>
+                  </DispatchField>
+
+                  <DispatchField label="Customer">
+                    <input
+                      type="text"
+                      value={
+                        dispatchForm.customer
+                      }
+                      readOnly
+                      placeholder="Auto-filled from order"
+                    />
+                  </DispatchField>
+
+                  <DispatchField label="Quantity">
+                    <input
+                      type="text"
+                      value={
+                        dispatchForm.quantity
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "quantity",
+                          event.target.value
+                        )
+                      }
+                      placeholder="Dispatch quantity"
+                    />
+                  </DispatchField>
+
+                  <DispatchField
+                    label="Product"
+                    full
+                  >
+                    <input
+                      type="text"
+                      value={
+                        dispatchForm.product
+                      }
+                      readOnly
+                      placeholder="Auto-filled from order"
+                    />
+                  </DispatchField>
+                </div>
+
+                {selectedOrder && (
+                  <div className="dispatch-selected-order">
+                    <div className="dispatch-selected-order-icon">
+                      <CheckCircle2
+                        size={18}
+                      />
+                    </div>
+
+                    <div>
+                      <span>
+                        Selected Order
+                      </span>
+
+                      <strong>
+                        {
+                          selectedOrder.customer
+                        }
+                      </strong>
+
+                      <p>
+                        {
+                          selectedOrder.product
+                        }{" "}
+                        ·{" "}
+                        {
+                          selectedOrder.quantity
+                        }
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* TRANSPORT */}
+
+              <div className="dispatch-create-section">
+                <div className="dispatch-create-section-heading">
+                  <div className="dispatch-create-section-icon">
+                    <Truck size={18} />
+                  </div>
+
+                  <div>
+                    <h3>
+                      Transportation Details
+                    </h3>
+
+                    <p>
+                      Enter transporter,
+                      vehicle and shipment
+                      tracking information.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="dispatch-modal-form-grid">
+                  <DispatchField
+                    label="Transporter"
+                    required
+                    full
+                  >
+                    <input
+                      type="text"
+                      value={
+                        dispatchForm.transporter
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "transporter",
+                          event.target.value
+                        )
+                      }
+                      placeholder="Enter transporter name"
+                    />
+                  </DispatchField>
+
+                  <DispatchField label="Vehicle Number">
+                    <input
+                      type="text"
+                      value={
+                        dispatchForm.vehicleNo
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "vehicleNo",
+                          event.target.value
+                        )
+                      }
+                      placeholder="Example: GJ06AB1234"
+                    />
+                  </DispatchField>
+
+                  <DispatchField label="LR / Tracking No.">
+                    <input
+                      type="text"
+                      value={
+                        dispatchForm.trackingNo
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "trackingNo",
+                          event.target.value
+                        )
+                      }
+                      placeholder="Enter LR / tracking number"
+                    />
+                  </DispatchField>
+                </div>
+              </div>
+
+              {/* DELIVERY */}
+
+              <div className="dispatch-create-section">
+                <div className="dispatch-create-section-heading">
+                  <div className="dispatch-create-section-icon">
+                    <Clock3 size={18} />
+                  </div>
+
+                  <div>
+                    <h3>
+                      Dispatch & Delivery
+                    </h3>
+
+                    <p>
+                      Record dispatch date
+                      and expected delivery
+                      schedule.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="dispatch-modal-form-grid">
+                  <DispatchField
+                    label="Dispatch Date"
+                    required
+                  >
+                    <input
+                      type="date"
+                      value={
+                        dispatchForm.dispatchDate
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "dispatchDate",
+                          event.target.value
+                        )
+                      }
+                    />
+                  </DispatchField>
+
+                  <DispatchField label="Expected Delivery">
+                    <input
+                      type="date"
+                      value={
+                        dispatchForm
+                          .expectedDelivery
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "expectedDelivery",
+                          event.target.value
+                        )
+                      }
+                    />
+                  </DispatchField>
+
+                  <DispatchField
+                    label="Remarks"
+                    full
+                  >
+                    <textarea
+                      value={
+                        dispatchForm.remarks
+                      }
+                      onChange={(event) =>
+                        handleDispatchChange(
+                          "remarks",
+                          event.target.value
+                        )
+                      }
+                      placeholder="Packing, delivery or transporter instructions..."
+                    />
+                  </DispatchField>
+                </div>
+              </div>
             </div>
 
-            <div className="dispatch-drawer-footer">
+            {/* MODAL FOOTER */}
+
+            <div className="dispatch-modal-footer">
               <button
                 type="button"
-                className="dispatch-drawer-cancel"
-                onClick={handleCloseDispatch}
+                className="dispatch-modal-cancel"
+                onClick={
+                  handleCloseDispatch
+                }
               >
                 Cancel
               </button>
 
               <button
                 type="button"
-                className="dispatch-drawer-save"
-                onClick={handleSaveDispatch}
+                className="dispatch-modal-save"
+                onClick={
+                  handleSaveDispatch
+                }
               >
+                <Plus size={16} />
                 Create Dispatch
               </button>
             </div>
-          </aside>
-        </>
+          </div>
+        </div>
       )}
     </div>
   );
 }
+
+/* =========================================================
+   CREATE DISPATCH FIELD
+   ========================================================= */
+
+function DispatchField({
+  label,
+  required,
+  full,
+  children,
+}) {
+  return (
+    <label
+      className={`dispatch-modal-field ${
+        full ? "full" : ""
+      }`}
+    >
+      <span>
+        {label}
+
+        {required && (
+          <strong>*</strong>
+        )}
+      </span>
+
+      {children}
+    </label>
+  );
+}
+
+/* =========================================================
+   SUMMARY CARD
+   ========================================================= */
 
 function DispatchSummaryCard({
   title,
@@ -803,7 +1047,9 @@ function DispatchSummaryCard({
   status = "default",
 }) {
   return (
-    <div className={`dispatch-summary-card ${status}`}>
+    <div
+      className={`dispatch-summary-card ${status}`}
+    >
       <div className="dispatch-summary-icon">
         {icon}
       </div>
@@ -816,6 +1062,10 @@ function DispatchSummaryCard({
   );
 }
 
+/* =========================================================
+   STATUS ROW
+   ========================================================= */
+
 function DispatchStatusRow({
   label,
   value,
@@ -826,7 +1076,7 @@ function DispatchStatusRow({
       <div>
         <span
           className={`dispatch-status-dot ${status}`}
-        ></span>
+        />
 
         {label}
       </div>
@@ -835,6 +1085,10 @@ function DispatchStatusRow({
     </div>
   );
 }
+
+/* =========================================================
+   TODAY DISPATCH
+   ========================================================= */
 
 function TodayDispatch({
   orderNo,
@@ -846,7 +1100,9 @@ function TodayDispatch({
     <div className="today-dispatch-row">
       <div>
         <strong>{orderNo}</strong>
+
         <h4>{customer}</h4>
+
         <p>{transporter}</p>
       </div>
 
@@ -860,6 +1116,10 @@ function TodayDispatch({
     </div>
   );
 }
+
+/* =========================================================
+   POD
+   ========================================================= */
 
 function PodRow({
   label,
@@ -876,6 +1136,10 @@ function PodRow({
     </div>
   );
 }
+
+/* =========================================================
+   DISPATCH TABLE ROW
+   ========================================================= */
 
 function DispatchRow({
   orderNo,
@@ -901,12 +1165,19 @@ function DispatchRow({
       </td>
 
       <td>{customer}</td>
+
       <td>{product}</td>
+
       <td>{quantity}</td>
+
       <td>{transporter}</td>
+
       <td>{vehicle}</td>
+
       <td>{tracking}</td>
+
       <td>{dispatchDate}</td>
+
       <td>{deliveryDate}</td>
 
       <td>
@@ -936,6 +1207,10 @@ function DispatchRow({
   );
 }
 
+/* =========================================================
+   DELIVERY ALERT
+   ========================================================= */
+
 function DeliveryAlert({
   icon,
   title,
@@ -944,17 +1219,24 @@ function DeliveryAlert({
 }) {
   return (
     <div className="delivery-alert-row">
-      <div className={`delivery-alert-icon ${status}`}>
+      <div
+        className={`delivery-alert-icon ${status}`}
+      >
         {icon}
       </div>
 
       <div>
         <h4>{title}</h4>
+
         <p>{detail}</p>
       </div>
     </div>
   );
 }
+
+/* =========================================================
+   TRANSPORTER
+   ========================================================= */
 
 function TransporterRow({
   name,
@@ -969,6 +1251,7 @@ function TransporterRow({
 
       <div>
         <h4>{name}</h4>
+
         <p>{shipments}</p>
       </div>
 

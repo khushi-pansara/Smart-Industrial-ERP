@@ -10,6 +10,7 @@ import {
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import brandConfig from "../../config/brandConfig";
 import "../../styles/login.css";
 
 function LoginPage() {
@@ -36,17 +37,11 @@ function LoginPage() {
       <section className="brand-section">
         <div className="brand-content">
           <div className="top-icons">
-    <div className="erp-badge">
-        ERP
-    </div>
-
-    <div className="shield-box">
-        <ShieldCheck size={34} />
-    </div>
-</div>
-          <h1>
-            Industrial <span>ERP</span>
-          </h1>
+            <div className="shield-box">
+              <ShieldCheck size={34} />
+            </div>
+          </div>
+          <h1>{brandConfig.software.name}</h1>
 
           <div className="green-line"></div>
 

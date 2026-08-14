@@ -14,7 +14,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-import "../../styles/orderOverview.css";
+import "../../styles/orders/orderOverview.css";
 
 function OrderOverviewPage() {
   const navigate = useNavigate();

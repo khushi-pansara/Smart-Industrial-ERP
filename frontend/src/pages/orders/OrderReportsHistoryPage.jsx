@@ -18,7 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-import "../../styles/orderReportsHistory.css";
+import "../../styles/orders/orderReportsHistory.css";
 
 const mockOrders = [
   {

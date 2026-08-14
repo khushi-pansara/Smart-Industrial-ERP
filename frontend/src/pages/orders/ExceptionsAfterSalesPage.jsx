@@ -17,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 
-import "../../styles/exceptionsAfterSales.css";
+import "../../styles/orders/exceptionsAfterSales.css";
 
 const initialCases = [
   {

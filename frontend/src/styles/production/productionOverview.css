@@ -1,0 +1,846 @@
+.production-overview-page {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 62px);
+
+  padding: 24px;
+
+  background: #f8fafc;
+
+  color: var(--erp-text);
+}
+
+.production-overview-page *,
+.production-overview-page *::before,
+.production-overview-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.production-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: 22px;
+}
+
+.production-overview-eyebrow {
+  margin: 0 0 6px;
+
+  color: var(--erp-green);
+
+  font-size: 12px;
+  font-weight: 900;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.production-overview-header h1 {
+  margin: 0 0 7px;
+
+  font-size: 28px;
+}
+
+.production-overview-header
+  > div:first-child
+  > p:last-child {
+  max-width: 720px;
+
+  margin: 0;
+
+  color: var(--erp-muted);
+
+  font-size: 14px;
+}
+
+.production-overview-header-meta {
+  min-width: 190px;
+
+  min-height: 48px;
+
+  padding: 10px 13px;
+
+  border: 1px solid var(--erp-border);
+
+  border-radius: 12px;
+
+  background: white;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  color: #053b5c;
+}
+
+.production-overview-header-meta span {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #94a3b8;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.production-overview-header-meta strong {
+  color: #334155;
+
+  font-size: 10.5px;
+}
+
+/* ========================================
+   SUMMARY
+   ======================================== */
+
+.production-overview-summary-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-bottom: 16px;
+}
+
+.production-summary-card {
+  min-width: 0;
+  min-height: 100px;
+
+  padding: 16px;
+
+  border: 1px solid var(--erp-border);
+
+  border-radius: 15px;
+
+  background: white;
+
+  box-shadow:
+    0 12px 32px
+    rgba(15, 23, 42, 0.05);
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.production-summary-card.running {
+  border-left: 4px solid #16a34a;
+}
+
+.production-summary-card.idle {
+  border-left: 4px solid #94a3b8;
+}
+
+.production-summary-card.maintenance {
+  border-left: 4px solid #f59e0b;
+}
+
+.production-summary-card.jobs {
+  border-left: 4px solid #2563eb;
+}
+
+.production-summary-card.urgent {
+  border-left: 4px solid #dc2626;
+}
+
+.production-summary-icon {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  border-radius: 11px;
+
+  background: #f1f5f9;
+
+  color: #053b5c;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.production-summary-card p {
+  margin: 0 0 5px;
+
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.production-summary-card h3 {
+  margin: 0 0 4px;
+
+  color: #0f172a;
+
+  font-size: 22px;
+}
+
+.production-summary-card span {
+  color: #94a3b8;
+
+  font-size: 9px;
+}
+
+/* ========================================
+   CARDS
+   ======================================== */
+
+.production-overview-card {
+  min-width: 0;
+
+  padding: 18px;
+
+  border: 1px solid var(--erp-border);
+
+  border-radius: 16px;
+
+  background: white;
+
+  box-shadow:
+    0 14px 40px
+    rgba(15, 23, 42, 0.05);
+}
+
+.production-card-header {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin-bottom: 18px;
+}
+
+.production-card-icon {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  border-radius: 11px;
+
+  background: #f1f5f9;
+
+  color: #053b5c;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.production-card-header h2 {
+  margin: 0 0 4px;
+
+  font-size: 15px;
+}
+
+.production-card-header p {
+  margin: 0;
+
+  color: var(--erp-muted);
+
+  font-size: 10px;
+}
+
+/* ========================================
+   MAIN GRID
+   ======================================== */
+
+.production-overview-main-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(260px, 0.7fr)
+    minmax(280px, 0.8fr);
+
+  gap: 16px;
+
+  margin-bottom: 16px;
+
+  align-items: stretch;
+}
+
+/* ========================================
+   MACHINES
+   ======================================== */
+
+.machine-status-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.machine-card {
+  min-width: 0;
+
+  padding: 12px;
+
+  border: 1px solid #e8edf3;
+
+  border-radius: 12px;
+
+  background: #fbfcfd;
+}
+
+.machine-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 10px;
+}
+
+.machine-card-top > strong {
+  color: #334155;
+
+  font-size: 10px;
+}
+
+.machine-status {
+  padding: 3px 7px;
+
+  border-radius: 20px;
+
+  font-size: 8px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.machine-status.running {
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+.machine-status.idle {
+  background: #f1f5f9;
+
+  color: #64748b;
+}
+
+.machine-status.maintenance {
+  background: #fef3c7;
+
+  color: #b45309;
+}
+
+.machine-card h4 {
+  margin: 0 0 4px;
+
+  color: #0f172a;
+
+  font-size: 10.5px;
+
+  overflow-wrap: anywhere;
+}
+
+.machine-card p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 8.8px;
+
+  overflow-wrap: anywhere;
+}
+
+.machine-card-bottom {
+  margin-top: 12px;
+
+  padding-top: 10px;
+
+  border-top: 1px solid #edf2f7;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.machine-card-bottom span {
+  color: #94a3b8;
+
+  font-size: 8.5px;
+}
+
+.machine-card-bottom strong {
+  color: #334155;
+
+  font-size: 9.5px;
+}
+
+/* ========================================
+   TODAY PRODUCTION
+   ======================================== */
+
+.production-metric-row {
+  min-height: 42px;
+
+  border-top: 1px solid #edf2f7;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.production-metric-row:first-of-type {
+  border-top: none;
+}
+
+.production-metric-row span {
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.production-metric-row strong {
+  color: #334155;
+
+  font-size: 11px;
+}
+
+.today-production-progress {
+  margin-top: 13px;
+
+  padding: 12px;
+
+  border-radius: 11px;
+
+  background: #f8fafc;
+}
+
+.today-production-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.today-production-progress span {
+  color: #64748b;
+
+  font-size: 9px;
+}
+
+.today-production-progress strong {
+  color: #334155;
+
+  font-size: 10px;
+}
+
+.production-progress-track {
+  height: 7px;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  background: #e2e8f0;
+}
+
+.production-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--erp-green),
+      #8db91d
+    );
+}
+
+/* ========================================
+   URGENT JOBS
+   ======================================== */
+
+.urgent-production-row {
+  min-height: 66px;
+
+  padding: 11px 0;
+
+  border-top: 1px solid #edf2f7;
+
+  display: flex;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.urgent-production-row:first-of-type {
+  border-top: none;
+}
+
+.urgent-production-row strong {
+  color: #334155;
+
+  font-size: 9.5px;
+}
+
+.urgent-production-row h4 {
+  margin: 4px 0 3px;
+
+  color: #0f172a;
+
+  font-size: 10px;
+}
+
+.urgent-production-row p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 8.5px;
+}
+
+.urgent-production-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  gap: 7px;
+}
+
+.urgent-production-meta > span {
+  color: #64748b;
+
+  font-size: 8.5px;
+}
+
+.production-priority {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 22px;
+
+  padding: 2px 7px;
+
+  border-radius: 20px;
+
+  font-size: 8px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.production-priority.normal {
+  background: #f1f5f9;
+
+  color: #64748b;
+}
+
+.production-priority.high {
+  background: #fef3c7;
+
+  color: #b45309;
+}
+
+.production-priority.urgent {
+  background: #ffedd5;
+
+  color: #ea580c;
+}
+
+.production-priority.critical {
+  background: #fee2e2;
+
+  color: #dc2626;
+}
+
+/* ========================================
+   ACTIVE JOBS TABLE
+   ======================================== */
+
+.production-jobs-card {
+  margin-bottom: 16px;
+}
+
+.production-jobs-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.production-jobs-table {
+  width: 100%;
+
+  min-width: 920px;
+
+  border-collapse: collapse;
+}
+
+.production-jobs-table th {
+  padding: 10px 9px;
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  text-align: left;
+
+  font-size: 8.8px;
+  font-weight: 900;
+
+  white-space: nowrap;
+}
+
+.production-jobs-table td {
+  padding: 12px 9px;
+
+  border-bottom: 1px solid #edf2f7;
+
+  color: #334155;
+
+  font-size: 9.3px;
+
+  white-space: nowrap;
+}
+
+.production-jobs-table td > strong {
+  color: #0f172a;
+}
+
+.job-progress-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.job-progress-track {
+  width: 70px;
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #e2e8f0;
+}
+
+.job-progress-fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: var(--erp-green);
+}
+
+.job-progress-cell span {
+  color: #64748b;
+
+  font-size: 8.5px;
+}
+
+.production-running-status {
+  display: inline-flex;
+
+  padding: 3px 7px;
+
+  border-radius: 20px;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+
+  font-size: 8px;
+  font-weight: 900;
+}
+
+/* ========================================
+   BOTTOM GRID
+   ======================================== */
+
+.production-overview-bottom-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.production-info-row {
+  min-height: 43px;
+
+  border-top: 1px solid #edf2f7;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.production-info-row:first-of-type {
+  border-top: none;
+}
+
+.production-info-row span {
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.production-info-row strong {
+  color: #334155;
+
+  font-size: 11px;
+}
+
+.quality-value.good {
+  color: #16a34a;
+}
+
+.quality-value.warning {
+  color: #f59e0b;
+}
+
+.quality-value.bad {
+  color: #dc2626;
+}
+
+/* ========================================
+   ACTIVITY
+   ======================================== */
+
+.production-activity-row {
+  min-height: 53px;
+
+  border-top: 1px solid #edf2f7;
+
+  display: grid;
+
+  grid-template-columns:
+    auto minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 9px;
+}
+
+.production-activity-row:first-of-type {
+  border-top: none;
+}
+
+.production-activity-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--erp-green);
+}
+
+.production-activity-row strong {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #334155;
+
+  font-size: 9.5px;
+}
+
+.production-activity-row p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 8.5px;
+
+  line-height: 1.35;
+}
+
+.production-activity-row > span {
+  color: #94a3b8;
+
+  font-size: 8px;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1250px) {
+  .production-overview-summary-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .production-overview-main-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .urgent-production-card {
+    grid-column: 1 / -1;
+  }
+
+  .machine-status-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .production-overview-header {
+    flex-direction: column;
+  }
+
+  .production-overview-summary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .production-overview-main-grid,
+  .production-overview-bottom-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .urgent-production-card {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .production-overview-page {
+    padding: 14px;
+  }
+
+  .production-overview-summary-grid,
+  .machine-status-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .production-overview-header-meta {
+    width: 100%;
+  }
+}

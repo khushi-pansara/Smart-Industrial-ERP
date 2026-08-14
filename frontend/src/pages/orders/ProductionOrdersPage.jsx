@@ -15,7 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-import "../../styles/productionOrders.css";
+import "../../styles/orders/productionOrders.css";
 
 function ProductionOrdersPage() {
   const navigate = useNavigate();

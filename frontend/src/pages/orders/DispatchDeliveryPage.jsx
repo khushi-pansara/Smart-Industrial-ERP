@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 
-import "../../styles/dispatchDelivery.css";
+import "../../styles/orders/dispatchDelivery.css";
 
 const availableOrders = {
   "ORD-2026-186": {

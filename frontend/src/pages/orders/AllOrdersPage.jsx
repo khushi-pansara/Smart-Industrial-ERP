@@ -12,7 +12,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 
-import "../../styles/allOrders.css";
+import "../../styles/orders/allOrders.css";
 
 function AllOrdersPage() {
   const navigate = useNavigate();

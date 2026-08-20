@@ -2,22 +2,20 @@ import {
   Bell,
   Menu,
   Search,
+  LogOut,
 } from "lucide-react";
 
 import brandConfig from "../../config/brandConfig";
+import { useAuth } from "../../context/AuthContext";
 
 function Topbar() {
-  const companyCode =
-    brandConfig.client?.code || "CPPL0104";
+  const { user, logout } = useAuth();
+  
+  const companyCode = brandConfig.client?.code || "CPPL0104";
 
-  const userRole =
-    brandConfig.currentUser?.role || "Admin";
-
-  const userName =
-    brandConfig.currentUser?.name || "Admin";
-
-  const userInitial =
-    userName.trim().charAt(0).toUpperCase() || "A";
+  const userRole = user?.role || "User";
+  const userName = user?.name || "User";
+  const userInitial = userName.trim().charAt(0).toUpperCase() || "U";
 
   return (
     <header className="dashboard-topbar">
@@ -54,7 +52,7 @@ function Topbar() {
         <div className="profile-box">
           <div>
             <h5>{companyCode}</h5>
-            <p>{userRole}</p>
+            <p className="capitalize">{userRole}</p>
           </div>
 
           <div
@@ -64,6 +62,16 @@ function Topbar() {
           >
             {userInitial}
           </div>
+          
+          <button 
+            type="button" 
+            className="icon-button" 
+            onClick={logout}
+            title="Logout"
+            style={{ marginLeft: '10px' }}
+          >
+            <LogOut size={18} />
+          </button>
         </div>
       </div>
     </header>

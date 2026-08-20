@@ -10,16 +10,51 @@ import {
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useAuth } from "../../context/AuthContext";
+import Loader from "../../components/ui/Loader";
 import "../../styles/login.css";
 
 function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  
+  const { login, loading, isAuthenticated } = useAuth();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const navigate = useNavigate();
 
   const handleForgotClick = (e) => {
     e.preventDefault();
     navigate("/forgot-password");
   };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    
+    if (!username || !password) {
+      setError("Please enter both username and password.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    const result = await login(username, password);
+    setIsSubmitting(false);
+
+    if (result.success) {
+      navigate("/home");
+    } else {
+      setError(result.message);
+    }
+  };
+
+  // Redirect if already logged in
+  if (isAuthenticated) {
+    navigate("/home");
+    return null;
+  }
 
   return (
 
@@ -98,11 +133,24 @@ function LoginPage() {
             </div>
           </div>
 
-          <form>
+          {error && (
+            <div style={{ color: 'var(--erp-danger)', background: '#fee2e2', padding: '10px', borderRadius: '6px', marginBottom: '15px', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ShieldCheck size={16} />
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit}>
             <label>Username</label>
             <div className="input-box">
               <User size={21} />
-              <input type="text" placeholder="Enter username" />
+              <input 
+                type="text" 
+                placeholder="Enter username" 
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                disabled={isSubmitting || loading}
+              />
             </div>
 
             <label>Password</label>
@@ -111,6 +159,9 @@ function LoginPage() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isSubmitting || loading}
               />
 
               <button
@@ -135,9 +186,20 @@ function LoginPage() {
               <a href="/forgot-password" onClick={handleForgotClick}>Forgot password?</a>
             </div>
 
-            <button type="submit" className="secure-login-button">
-              <Lock size={21} />
-              Secure Login
+            <button 
+              type="submit" 
+              className="secure-login-button" 
+              disabled={isSubmitting || loading}
+            >
+              {isSubmitting || loading ? (
+                <>
+                  <Loader /> Logging in...
+                </>
+              ) : (
+                <>
+                  <Lock size={21} /> Secure Login
+                </>
+              )}
             </button>
           </form>
 

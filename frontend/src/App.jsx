@@ -21,6 +21,9 @@ import CreateOrderPage from "./pages/orders/CreateOrderPage";
 import ProductionOrdersPage from "./pages/orders/ProductionOrdersPage";
 import DispatchDeliveryPage from "./pages/orders/DispatchDeliveryPage";
 
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -53,7 +56,11 @@ function AnimatedRoutes() {
 
           <Route
             path="/home"
-            element={<HomeLayout />}
+            element={
+              <ProtectedRoute>
+                <HomeLayout />
+              </ProtectedRoute>
+            }
           >
             <Route
               index
@@ -93,9 +100,11 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AnimatedRoutes />
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <AnimatedRoutes />
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

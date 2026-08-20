@@ -27,12 +27,13 @@ import {
 } from "lucide-react";
 
 import Logo from "./Logo";
-
+import { useAuth } from "../../context/AuthContext";
 import brandConfig from "../../config/brandConfig";
 import featureConfig from "../../config/featureConfig";
 
 function Sidebar() {
   const location = useLocation();
+  const { user } = useAuth();
 
   const ordersRouteActive =
     location.pathname.startsWith(
@@ -443,18 +444,16 @@ function Sidebar() {
 
       <div className="sidebar-user">
         <div className="user-avatar">
-          {companyInitials}
+          {user?.name?.charAt(0).toUpperCase() || companyInitials}
         </div>
 
         <div>
           <h5>
-            {brandConfig.client?.code ||
-              "CPPL0104"}
+            {user?.name || "Admin"}
           </h5>
 
-          <p>
-            {brandConfig.client?.name ||
-              "CPPL Industries"}
+          <p style={{textTransform: 'capitalize'}}>
+            {user?.role || "User"}
           </p>
         </div>
       </div>

@@ -1,0 +1,513 @@
+.inventory-history-page {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 62px);
+  padding: 24px;
+  background: #f8fafc;
+  color: var(--erp-text);
+}
+
+.inventory-history-page *,
+.inventory-history-page *::before,
+.inventory-history-page *::after {
+  box-sizing: border-box;
+}
+
+.inventory-history-header {
+  margin-bottom: 22px;
+}
+
+.inventory-history-eyebrow {
+  margin: 0 0 6px;
+  color: var(--erp-green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.inventory-history-header h1 {
+  margin: 0 0 7px;
+  font-size: 28px;
+}
+
+.inventory-history-header > div > p:last-child {
+  max-width: 780px;
+  margin: 0;
+  color: var(--erp-muted);
+  font-size: 14px;
+}
+
+.inventory-history-summary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.inventory-history-summary-card {
+  min-height: 102px;
+  padding: 15px;
+  border: 1px solid var(--erp-border);
+  border-radius: 14px;
+  background: white;
+  box-shadow:
+    0 12px 30px
+    rgba(15, 23, 42, 0.04);
+  display: flex;
+  gap: 11px;
+}
+
+.inventory-history-summary-card.total {
+  border-left: 4px solid #2563eb;
+}
+
+.inventory-history-summary-card.in {
+  border-left: 4px solid #16a34a;
+}
+
+.inventory-history-summary-card.out {
+  border-left: 4px solid #dc2626;
+}
+
+.inventory-history-summary-card.raw {
+  border-left: 4px solid #0f766e;
+}
+
+.inventory-history-summary-card.finished {
+  border-left: 4px solid #a6ce39;
+}
+
+.inventory-history-summary-icon {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #053b5c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inventory-history-summary-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.inventory-history-summary-card h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.inventory-history-summary-card span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+.inventory-history-card {
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid var(--erp-border);
+  border-radius: 16px;
+  background: white;
+  box-shadow:
+    0 14px 40px
+    rgba(15, 23, 42, 0.05);
+}
+
+.inventory-history-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.inventory-history-card-header h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.inventory-history-card-header p {
+  margin: 0;
+  color: var(--erp-muted);
+  font-size: 10px;
+}
+
+.inventory-history-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(320px, 1fr)
+    190px
+    190px;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.inventory-history-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid var(--erp-border);
+  border-radius: 9px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.inventory-history-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.inventory-history-toolbar select {
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid var(--erp-border);
+  border-radius: 9px;
+  background: white;
+  outline: none;
+  color: #334155;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.inventory-history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf2f7;
+  border-radius: 11px;
+}
+
+.inventory-history-table {
+  width: 100%;
+  min-width: 1750px;
+  border-collapse: collapse;
+}
+
+.inventory-history-table th {
+  padding: 11px 9px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 8.3px;
+  font-weight: 900;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inventory-history-table td {
+  padding: 12px 9px;
+  border-bottom: 1px solid #edf2f7;
+  color: #334155;
+  font-size: 8.7px;
+  white-space: nowrap;
+}
+
+.inventory-history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.inventory-history-table tbody tr:hover {
+  background: #fbfcfd;
+}
+
+.inventory-history-date {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.inventory-history-date span {
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.inventory-history-type,
+.inventory-history-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 23px;
+  padding: 0 8px;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.inventory-history-type.stock-entry {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inventory-history-type.stock-issue {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.inventory-history-type.stock-transfer {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.inventory-history-type.production-receipt {
+  background: #ecfccb;
+  color: #4d7c0f;
+}
+
+.inventory-history-type.manual-adjustment {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.inventory-history-status {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.inventory-history-in {
+  color: #15803d;
+  font-weight: 900;
+}
+
+.inventory-history-out {
+  color: #dc2626;
+  font-weight: 900;
+}
+
+.inventory-history-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid var(--erp-border);
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.inventory-history-flow {
+  min-height: 70px;
+  padding: 13px 15px;
+  border: 1px solid #dbeafe;
+  border-radius: 11px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1d4ed8;
+}
+
+.inventory-history-flow > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.inventory-history-flow p {
+  margin: 0 0 0 auto;
+  max-width: 560px;
+  color: #475569;
+  font-size: 8.5px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.inventory-history-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background:
+    rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inventory-history-modal {
+  width: min(820px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: white;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.inventory-history-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.inventory-history-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.inventory-history-modal-header h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.inventory-history-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.inventory-history-modal-header > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--erp-border);
+  border-radius: 9px;
+  background: white;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.inventory-history-modal-body {
+  padding: 20px;
+}
+
+.inventory-history-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.inventory-history-detail {
+  padding: 11px;
+  border: 1px solid #edf2f7;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.inventory-history-detail.full {
+  grid-column: 1 / -1;
+}
+
+.inventory-history-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.inventory-history-detail strong {
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.inventory-history-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.inventory-history-modal-footer button {
+  height: 39px;
+  padding: 0 15px;
+  border: 1px solid var(--erp-border);
+  border-radius: 9px;
+  background: white;
+  color: #475569;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .inventory-history-summary-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .inventory-history-summary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-history-toolbar {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-history-search {
+    grid-column: 1 / -1;
+  }
+
+  .inventory-history-flow {
+    flex-wrap: wrap;
+  }
+
+  .inventory-history-flow p {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 650px) {
+  .inventory-history-page {
+    padding: 14px;
+  }
+
+  .inventory-history-summary-grid,
+  .inventory-history-toolbar,
+  .inventory-history-detail-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .inventory-history-search,
+  .inventory-history-detail.full {
+    grid-column: auto;
+  }
+
+  .inventory-history-modal-backdrop {
+    padding: 12px;
+  }
+}

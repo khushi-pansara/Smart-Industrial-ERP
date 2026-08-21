@@ -1,0 +1,1089 @@
+.inventory-analytics-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: var(--erp-text);
+}
+
+.inventory-analytics-page *,
+.inventory-analytics-page *::before,
+.inventory-analytics-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.inventory-analytics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.inventory-analytics-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inventory-analytics-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+}
+
+.inventory-analytics-header
+  > div
+  > p:last-child {
+  max-width: 790px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.inventory-analytics-period {
+  min-width: 175px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ec;
+  border-radius: 11px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+}
+
+.inventory-analytics-period svg {
+  color: var(--erp-green);
+}
+
+.inventory-analytics-period span {
+  display: block;
+  margin-bottom: 3px;
+  color: #94a3b8;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.inventory-analytics-period strong {
+  color: #0f172a;
+  font-size: 12px;
+}
+
+/* ========================================
+   KPI GRID
+   ======================================== */
+
+.inventory-analytics-kpi-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.inventory-analytics-kpi-card {
+  min-width: 0;
+  min-height: 112px;
+  padding: 16px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.inventory-analytics-kpi-card.stock {
+  border-left: 4px solid #2563eb;
+}
+
+.inventory-analytics-kpi-card.raw {
+  border-left: 4px solid #7c3aed;
+}
+
+.inventory-analytics-kpi-card.finished {
+  border-left: 4px solid #16a34a;
+}
+
+.inventory-analytics-kpi-card.consumption {
+  border-left: 4px solid #0891b2;
+}
+
+.inventory-analytics-kpi-card.turnover {
+  border-left: 4px solid #0f766e;
+}
+
+.inventory-analytics-kpi-card.low {
+  border-left: 4px solid #dc2626;
+}
+
+.inventory-analytics-kpi-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
+.inventory-analytics-kpi-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.inventory-analytics-kpi-content > p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.inventory-analytics-kpi-content h3 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.inventory-analytics-kpi-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inventory-analytics-kpi-bottom > span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+/* ========================================
+   GROWTH BADGE
+   ======================================== */
+
+.inventory-growth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 7.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.inventory-growth-badge.positive {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inventory-growth-badge.negative {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ========================================
+   SECONDARY GRID
+   ======================================== */
+
+.inventory-analytics-secondary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.inventory-analytics-mini-card {
+  min-width: 0;
+  min-height: 96px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.inventory-analytics-mini-card.dead {
+  border-left: 4px solid #dc2626;
+}
+
+.inventory-analytics-mini-card.excess {
+  border-left: 4px solid #f59e0b;
+}
+
+.inventory-analytics-mini-card.healthy {
+  border-left: 4px solid #16a34a;
+}
+
+.inventory-analytics-mini-card.trend {
+  border-left: 4px solid #2563eb;
+}
+
+.inventory-analytics-mini-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.inventory-analytics-mini-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.inventory-analytics-mini-card h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.inventory-analytics-mini-card span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+/* ========================================
+   PANEL
+   ======================================== */
+
+.inventory-analytics-panel {
+  min-width: 0;
+  margin-bottom: 18px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.inventory-analytics-panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.inventory-analytics-panel-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.inventory-analytics-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.inventory-analytics-panel-header > span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 8.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ========================================
+   MONTHLY INVENTORY
+   ======================================== */
+
+.inventory-analytics-month-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.inventory-analytics-month-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #edf1f5;
+  border-radius: 11px;
+  background: #fbfcfd;
+}
+
+.inventory-analytics-month-top {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inventory-analytics-month-top > strong {
+  color: #0f172a;
+  font-size: 12px;
+}
+
+.inventory-analytics-metric-row {
+  padding: 8px 0;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inventory-analytics-metric-row:last-child {
+  border-bottom: none;
+}
+
+.inventory-analytics-metric-row span {
+  color: #64748b;
+  font-size: 8px;
+}
+
+.inventory-analytics-metric-row strong {
+  color: #334155;
+  font-size: 8.3px;
+  text-align: right;
+}
+
+/* ========================================
+   TOOLBAR
+   ======================================== */
+
+.inventory-analytics-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(280px, 1fr)
+    160px
+    170px
+    150px;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.inventory-analytics-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.inventory-analytics-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.inventory-analytics-toolbar select {
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ========================================
+   INVENTORY TABLE
+   ======================================== */
+
+.inventory-analytics-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inventory-analytics-table {
+  width: 100%;
+  min-width: 1650px;
+  border-collapse: collapse;
+}
+
+.inventory-analytics-table th {
+  padding: 11px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5eaf1;
+  color: #64748b;
+  text-align: left;
+  font-size: 8.1px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.inventory-analytics-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+  font-size: 8.8px;
+  white-space: nowrap;
+}
+
+.inventory-analytics-table
+  tbody
+  tr:hover {
+  background: #fbfcfd;
+}
+
+/* ========================================
+   DAYS COVER
+   ======================================== */
+
+.inventory-days-high {
+  color: #b45309;
+  font-weight: 900;
+}
+
+.inventory-days-low {
+  color: #dc2626;
+  font-weight: 900;
+}
+
+/* ========================================
+   MOVEMENT BADGES
+   ======================================== */
+
+.inventory-movement-badge {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.inventory-movement-badge.fast-moving {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inventory-movement-badge.medium-moving {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.inventory-movement-badge.slow-moving {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.inventory-movement-badge.dead---very-slow,
+.inventory-movement-badge.dead--very-slow {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ========================================
+   INVENTORY STATUS
+   ======================================== */
+
+.inventory-status-badge {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.inventory-status-badge.healthy {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inventory-status-badge.watch {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.inventory-status-badge.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.inventory-status-badge.excess {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+/* ========================================
+   VIEW BUTTON
+   ======================================== */
+
+.inventory-analytics-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   DOUBLE GRID
+   ======================================== */
+
+.inventory-analytics-double-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.inventory-analytics-double-grid
+  .inventory-analytics-panel {
+  margin-bottom: 18px;
+}
+
+/* ========================================
+   MOVEMENT ANALYSIS
+   ======================================== */
+
+.inventory-movement-list {
+  padding: 8px 20px 18px;
+}
+
+.inventory-movement-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.inventory-movement-item:last-child {
+  border-bottom: none;
+}
+
+.inventory-movement-top {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.inventory-movement-top
+  > div:last-child {
+  text-align: right;
+}
+
+.inventory-movement-top strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #334155;
+  font-size: 9px;
+}
+
+.inventory-movement-top span {
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.inventory-movement-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.inventory-movement-track span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+}
+
+.inventory-movement-track span.good {
+  background: #22c55e;
+}
+
+.inventory-movement-track span.stable {
+  background: #3b82f6;
+}
+
+.inventory-movement-track span.watch {
+  background: #f59e0b;
+}
+
+.inventory-movement-track span.critical {
+  background: #dc2626;
+}
+
+/* ========================================
+   AGEING ANALYSIS
+   ======================================== */
+
+.inventory-ageing-list {
+  padding: 8px 20px 18px;
+}
+
+.inventory-ageing-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.inventory-ageing-item:last-child {
+  border-bottom: none;
+}
+
+.inventory-ageing-top {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.inventory-ageing-top
+  > div:last-child {
+  text-align: right;
+}
+
+.inventory-ageing-top strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #334155;
+  font-size: 9px;
+}
+
+.inventory-ageing-top span {
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.inventory-ageing-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.inventory-ageing-track span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      90deg,
+      var(--erp-green),
+      #8db91d
+    );
+}
+
+/* ========================================
+   INSIGHTS
+   ======================================== */
+
+.inventory-insight-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.inventory-insight-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.inventory-insight-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.inventory-insight-card.positive
+  .inventory-insight-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.inventory-insight-card.attention
+  .inventory-insight-icon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.inventory-insight-card.critical
+  .inventory-insight-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.inventory-insight-card strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.inventory-insight-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 8.3px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.inventory-analytics-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inventory-analytics-modal {
+  width: min(780px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.inventory-analytics-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.inventory-analytics-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.inventory-analytics-modal-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.inventory-analytics-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.inventory-analytics-modal-header
+  > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.inventory-analytics-modal-body {
+  padding: 20px;
+}
+
+/* ========================================
+   ITEM PROFILE
+   ======================================== */
+
+.inventory-item-profile {
+  margin-bottom: 16px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventory-item-profile-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.inventory-item-profile h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.inventory-item-profile p {
+  margin: 0 0 7px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+/* ========================================
+   DETAIL GRID
+   ======================================== */
+
+.inventory-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.inventory-detail {
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.inventory-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.inventory-detail strong {
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   ITEM INSIGHT
+   ======================================== */
+
+.inventory-item-insight {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #475569;
+}
+
+.inventory-item-insight svg {
+  flex: 0 0 auto;
+  color: var(--erp-green);
+}
+
+.inventory-item-insight strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.inventory-item-insight p {
+  margin: 0;
+  color: #64748b;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   MODAL FOOTER
+   ======================================== */
+
+.inventory-analytics-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: #ffffff;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.inventory-analytics-modal-footer button {
+  height: 39px;
+  padding: 0 15px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   INTERACTION
+   ======================================== */
+
+.inventory-analytics-view-button,
+.inventory-analytics-modal-header
+  > button,
+.inventory-analytics-modal-footer button {
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.inventory-analytics-view-button:hover,
+.inventory-analytics-modal-header
+  > button:hover,
+.inventory-analytics-modal-footer button:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1250px) {
+  .inventory-analytics-kpi-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-analytics-month-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .inventory-analytics-toolbar {
+    grid-template-columns:
+      minmax(260px, 1fr)
+      repeat(2, 160px);
+  }
+
+  .inventory-analytics-toolbar
+    select:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1000px) {
+  .inventory-analytics-secondary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-analytics-double-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-analytics-toolbar {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      160px;
+  }
+
+  .inventory-analytics-toolbar
+    select:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .inventory-analytics-page {
+    padding: 18px;
+  }
+
+  .inventory-analytics-header {
+    flex-direction: column;
+  }
+
+  .inventory-analytics-period {
+    width: 100%;
+  }
+
+  .inventory-analytics-kpi-grid,
+  .inventory-analytics-secondary-grid,
+  .inventory-analytics-month-grid,
+  .inventory-analytics-toolbar,
+  .inventory-insight-grid,
+  .inventory-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-analytics-panel-header {
+    align-items: flex-start;
+  }
+
+  .inventory-analytics-modal-backdrop {
+    padding: 12px;
+  }
+}

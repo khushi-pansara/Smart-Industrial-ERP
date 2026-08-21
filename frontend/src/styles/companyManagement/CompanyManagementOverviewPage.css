@@ -1,0 +1,1641 @@
+.company-management-overview-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: #0f172a;
+}
+
+.company-management-overview-page *,
+.company-management-overview-page *::before,
+.company-management-overview-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.company-management-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.company-management-overview-header
+  > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.company-management-overview-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.company-management-overview-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.company-management-overview-header
+  > div:first-child
+  > p:last-child {
+  max-width: 790px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.company-management-overview-header-card {
+  min-width: 190px;
+  padding: 11px 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-management-overview-header-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 9px;
+  background:
+    rgba(166, 206, 57, 0.13);
+  color: #6f9410;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-overview-header-card span {
+  display: block;
+  margin-bottom: 3px;
+  color: #94a3b8;
+  font-size: 7px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.company-management-overview-header-card strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #15803d;
+  font-size: 9px;
+}
+
+.company-management-overview-header-card small {
+  color: #64748b;
+  font-size: 7px;
+}
+
+/* ========================================
+   IDENTITY CARD
+   ======================================== */
+
+.company-management-identity-card {
+  margin-bottom: 18px;
+  padding: 17px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.company-management-identity-main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.company-management-company-mark {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      135deg,
+      #12212f,
+      #1c3345
+    );
+  color:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.company-management-identity-content {
+  min-width: 0;
+}
+
+.company-management-identity-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.company-management-identity-title h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.company-management-identity-title > span {
+  min-height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.company-management-identity-content > p {
+  margin: 5px 0 8px;
+  color: #64748b;
+  font-size: 8.5px;
+}
+
+.company-management-identity-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.company-management-identity-meta span {
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 7.5px;
+}
+
+.company-management-identity-meta svg {
+  color: #94a3b8;
+}
+
+.company-management-identity-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.company-management-identity-actions button,
+.company-management-small-action {
+  min-height: 35px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 7.8px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.company-management-identity-actions
+  button.primary {
+  border-color:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  background:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  color: #10200a;
+}
+
+/* ========================================
+   KPI GRID
+   ======================================== */
+
+.company-management-overview-kpi-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(0, 1fr)
+    );
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.company-management-kpi-card {
+  min-width: 0;
+  min-height: 104px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.company-management-kpi-card.verified {
+  border-left: 4px solid #16a34a;
+}
+
+.company-management-kpi-card.bank {
+  border-left: 4px solid #2563eb;
+}
+
+.company-management-kpi-card.locations {
+  border-left: 4px solid #7c3aed;
+}
+
+.company-management-kpi-card.documents {
+  border-left: 4px solid #0891b2;
+}
+
+.company-management-kpi-card.completion {
+  border-left: 4px solid #f59e0b;
+}
+
+.company-management-kpi-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-kpi-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 8.5px;
+  font-weight: 800;
+}
+
+.company-management-kpi-card h3 {
+  margin: 0 0 5px;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.company-management-kpi-card span {
+  color: #94a3b8;
+  font-size: 7.4px;
+}
+
+/* ========================================
+   PANEL
+   ======================================== */
+
+.company-management-overview-panel {
+  min-width: 0;
+  margin-bottom: 18px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.company-management-overview-panel-header {
+  min-height: 65px;
+  padding: 16px 19px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.company-management-overview-panel-header
+  > div {
+  min-width: 0;
+}
+
+.company-management-overview-panel-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.company-management-overview-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 8.3px;
+  line-height: 1.45;
+}
+
+.company-management-overview-panel-header
+  > span {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  font-size: 7px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ========================================
+   PROFILE READINESS
+   ======================================== */
+
+.company-management-profile-readiness {
+  padding: 18px 19px 20px;
+}
+
+.company-management-profile-progress-area {
+  margin-bottom: 16px;
+}
+
+.company-management-profile-progress-top {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.company-management-profile-progress-top
+  > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.company-management-profile-progress-top strong {
+  color: #334155;
+  font-size: 9px;
+}
+
+.company-management-profile-progress-top span {
+  color: #15803d;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.company-management-profile-progress-top small {
+  color: #94a3b8;
+  font-size: 7px;
+}
+
+.company-management-profile-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.company-management-profile-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      90deg,
+      var(
+        --erp-green,
+        #a6ce39
+      ),
+      #8db91d
+    );
+}
+
+.company-management-profile-check-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+  gap: 9px;
+}
+
+.company-management-profile-check {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.company-management-profile-check
+  > div {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-profile-check.completed
+  > div {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.company-management-profile-check.pending
+  > div {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.company-management-profile-check span {
+  color: #475569;
+  font-size: 7.6px;
+  font-weight: 800;
+}
+
+/* ========================================
+   DOUBLE GRID
+   ======================================== */
+
+.company-management-overview-double-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  gap: 18px;
+}
+
+.company-management-overview-double-grid
+  .company-management-overview-panel {
+  margin-bottom: 18px;
+}
+
+/* ========================================
+   REGISTRATION LIST
+   ======================================== */
+
+.company-management-registration-list,
+.company-management-bank-list {
+  padding: 4px 19px 14px;
+}
+
+.company-management-registration-item,
+.company-management-bank-item {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid #edf1f5;
+  background: transparent;
+  display: grid;
+  grid-template-columns:
+    34px
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.company-management-registration-item:last-child,
+.company-management-bank-item:last-child {
+  border-bottom: none;
+}
+
+.company-management-registration-item:hover,
+.company-management-bank-item:hover {
+  background: #fbfcfd;
+}
+
+.company-management-registration-icon,
+.company-management-bank-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-registration-main,
+.company-management-bank-main {
+  min-width: 0;
+}
+
+.company-management-registration-title,
+.company-management-bank-title {
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.company-management-registration-title strong,
+.company-management-bank-title strong {
+  color: #334155;
+  font-size: 8.7px;
+}
+
+.company-management-registration-title span {
+  min-height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  font-size: 6.4px;
+  font-weight: 900;
+}
+
+.company-management-bank-title span {
+  min-height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  font-size: 6.4px;
+  font-weight: 900;
+}
+
+.company-management-registration-main p,
+.company-management-bank-main p {
+  margin: 0 0 3px;
+  color: #475569;
+  font-size: 7.8px;
+  font-weight: 800;
+}
+
+.company-management-registration-main small,
+.company-management-bank-main small {
+  color: #94a3b8;
+  font-size: 6.7px;
+}
+
+.company-management-registration-item
+  > svg,
+.company-management-bank-item
+  > svg {
+  color: #cbd5e1;
+}
+
+/* ========================================
+   LOCATION GRID
+   ======================================== */
+
+.company-management-location-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+  gap: 14px;
+  padding: 18px 19px 20px;
+}
+
+.company-management-location-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fbfcfd;
+  text-align: left;
+  cursor: pointer;
+}
+
+.company-management-location-card:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.company-management-location-card-top {
+  margin-bottom: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.company-management-location-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #ede9fe;
+  color: #7c3aed;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-location-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.company-management-location-badges span {
+  min-height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 6.3px;
+  font-weight: 900;
+}
+
+.company-management-location-badges
+  .primary {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.company-management-location-badges
+  .active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.company-management-location-card h3 {
+  margin: 0 0 4px;
+  color: #334155;
+  font-size: 10px;
+}
+
+.company-management-location-card > p {
+  margin: 0 0 10px;
+  color: #94a3b8;
+  font-size: 7.3px;
+}
+
+.company-management-location-footer {
+  padding-top: 9px;
+  border-top: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.company-management-location-footer span {
+  color: #64748b;
+  font-size: 7px;
+}
+
+.company-management-location-footer svg {
+  color: #94a3b8;
+}
+
+/* ========================================
+   DOCUMENT GRID
+   ======================================== */
+
+.company-management-document-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+  gap: 12px;
+  padding: 18px 19px 20px;
+}
+
+.company-management-document-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.company-management-document-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  background: #ecfeff;
+  color: #0891b2;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-document-card
+  > div:last-child {
+  min-width: 0;
+}
+
+.company-management-document-title {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.company-management-document-title strong {
+  color: #334155;
+  font-size: 8px;
+}
+
+.company-management-document-title span {
+  min-height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  font-size: 6.2px;
+  font-weight: 900;
+}
+
+.company-management-document-card p {
+  margin: 0 0 6px;
+  color: #94a3b8;
+  font-size: 6.9px;
+  line-height: 1.45;
+}
+
+.company-management-document-card small {
+  color: #64748b;
+  font-size: 6.4px;
+  font-weight: 800;
+}
+
+/* ========================================
+   INSIGHT GRID
+   ======================================== */
+
+.company-management-insight-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.company-management-insight-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.company-management-insight-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-insight-card.positive
+  .company-management-insight-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.company-management-insight-card.attention
+  .company-management-insight-icon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.company-management-insight-card.information
+  .company-management-insight-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.company-management-insight-card strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 8.3px;
+}
+
+.company-management-insight-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 7px;
+  line-height: 1.45;
+}
+
+/* ========================================
+   SECURITY NOTE
+   ======================================== */
+
+.company-management-security-note {
+  padding: 14px 16px;
+  border: 1px solid #dce3ec;
+  border-radius: 11px;
+  background: #f8fafc;
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-management-security-note > svg {
+  color:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+}
+
+.company-management-security-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 9px;
+}
+
+.company-management-security-note p {
+  max-width: 900px;
+  margin: 0;
+  color: #64748b;
+  font-size: 7.7px;
+  line-height: 1.5;
+}
+
+.company-management-security-note > span {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  font-size: 7px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.company-management-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  padding: 24px;
+  background:
+    rgba(
+      15,
+      23,
+      42,
+      0.46
+    );
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-management-modal {
+  width:
+    min(
+      680px,
+      100%
+    );
+  max-height:
+    calc(
+      100vh - 48px
+    );
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 25px 70px
+    rgba(
+      15,
+      23,
+      42,
+      0.22
+    );
+}
+
+.company-management-modal.small {
+  width:
+    min(
+      540px,
+      100%
+    );
+}
+
+.company-management-modal.document-preview {
+  width:
+    min(
+      760px,
+      100%
+    );
+}
+
+.company-management-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.company-management-modal-header p {
+  margin: 0 0 4px;
+  color:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.company-management-modal-header h2 {
+  margin: 0 0 3px;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.company-management-modal-header span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+.company-management-modal-header
+  > button {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.company-management-modal-body {
+  padding: 20px;
+}
+
+.company-management-modal-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: #ffffff;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.company-management-modal-footer
+  button {
+  min-height: 37px;
+  padding: 0 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.company-management-modal-footer
+  button.primary {
+  border-color:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  background:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  color: #10200a;
+}
+
+/* ========================================
+   DETAIL HIGHLIGHT
+   ======================================== */
+
+.company-management-detail-highlight {
+  margin-bottom: 14px;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  display: grid;
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-management-detail-highlight
+  > svg {
+  color: #15803d;
+}
+
+.company-management-detail-highlight span {
+  display: block;
+  margin-bottom: 3px;
+  color: #94a3b8;
+  font-size: 6.8px;
+}
+
+.company-management-detail-highlight strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #334155;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.company-management-detail-highlight small {
+  color: #15803d;
+  font-size: 6.7px;
+  font-weight: 800;
+}
+
+.company-management-detail-highlight
+  button {
+  min-height: 31px;
+  padding: 0 8px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 7px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   BANK PROFILE
+   ======================================== */
+
+.company-management-bank-profile {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-management-bank-profile-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #2563eb;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-bank-profile h3 {
+  margin: 0 0 3px;
+  color: #334155;
+  font-size: 10px;
+}
+
+.company-management-bank-profile p {
+  margin: 0 0 4px;
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.company-management-bank-profile span {
+  min-height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  display: inline-flex;
+  align-items: center;
+  font-size: 6.4px;
+  font-weight: 900;
+}
+
+/* ========================================
+   LOCATION PROFILE
+   ======================================== */
+
+.company-management-location-profile {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-management-location-profile
+  > svg {
+  color: #7c3aed;
+}
+
+.company-management-location-profile strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.company-management-location-profile p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+/* ========================================
+   DETAIL GRID
+   ======================================== */
+
+.company-management-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  gap: 10px;
+}
+
+.company-management-detail {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #edf1f5;
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.company-management-detail.copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.company-management-detail span {
+  display: block;
+  margin-bottom: 4px;
+  color: #94a3b8;
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.company-management-detail strong {
+  color: #334155;
+  font-size: 8.4px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.company-management-detail.copy
+  button {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #64748b;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ========================================
+   DOCUMENT PREVIEW
+   ======================================== */
+
+.company-management-document-preview {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.company-management-document-preview-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5eaf1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.company-management-document-company-mark {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 11px;
+  background:
+    linear-gradient(
+      135deg,
+      #12212f,
+      #1c3345
+    );
+  color:
+    var(
+      --erp-green,
+      #a6ce39
+    );
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.company-management-document-preview-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.company-management-document-preview-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 7.5px;
+}
+
+.company-management-document-preview-section {
+  padding: 16px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.company-management-document-preview-section h3 {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 9px;
+}
+
+.company-management-preview-row {
+  min-height: 28px;
+  display: grid;
+  grid-template-columns:
+    160px
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.company-management-preview-row span {
+  color: #94a3b8;
+  font-size: 7.2px;
+}
+
+.company-management-preview-row strong {
+  color: #475569;
+  font-size: 7.8px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.company-management-document-preview-footer {
+  padding-top: 14px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.company-management-document-preview-footer
+  svg {
+  color: #15803d;
+}
+
+.company-management-document-preview-footer
+  span {
+  font-size: 6.8px;
+}
+
+/* ========================================
+   TOAST
+   ======================================== */
+
+.company-management-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1700;
+  min-width: 250px;
+  padding: 11px 13px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow:
+    0 16px 40px
+    rgba(
+      15,
+      23,
+      42,
+      0.14
+    );
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.company-management-toast > div {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 7px;
+  background: #dcfce7;
+  color: #15803d;
+  display: grid;
+  place-items: center;
+}
+
+.company-management-toast span {
+  color: #334155;
+  font-size: 8.5px;
+  font-weight: 900;
+}
+
+/* ========================================
+   RESPONSIVE - LARGE
+   ======================================== */
+
+@media (max-width: 1300px) {
+  .company-management-overview-kpi-grid {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      );
+  }
+
+  .company-management-document-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .company-management-insight-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+/* ========================================
+   RESPONSIVE - MEDIUM
+   ======================================== */
+
+@media (max-width: 1050px) {
+  .company-management-overview-double-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-management-location-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .company-management-profile-check-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .company-management-identity-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .company-management-identity-actions {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+   ======================================== */
+
+@media (max-width: 780px) {
+  .company-management-overview-page {
+    padding: 18px;
+  }
+
+  .company-management-overview-header {
+    flex-direction: column;
+  }
+
+  .company-management-overview-header-card {
+    width: 100%;
+  }
+
+  .company-management-overview-kpi-grid,
+  .company-management-location-grid,
+  .company-management-document-grid,
+  .company-management-insight-grid,
+  .company-management-profile-check-grid,
+  .company-management-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-management-identity-main {
+    align-items: flex-start;
+  }
+
+  .company-management-identity-actions {
+    flex-direction: column;
+  }
+
+  .company-management-identity-actions
+    button {
+    width: 100%;
+  }
+
+  .company-management-security-note {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+    align-items: flex-start;
+  }
+
+  .company-management-security-note
+    > span {
+    grid-column: 2;
+    width: fit-content;
+  }
+
+  .company-management-modal-backdrop {
+    padding: 12px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+   ======================================== */
+
+@media (max-width: 520px) {
+  .company-management-overview-page {
+    padding: 14px;
+  }
+
+  .company-management-overview-header h1 {
+    font-size: 24px;
+  }
+
+  .company-management-identity-main {
+    flex-direction: column;
+  }
+
+  .company-management-identity-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .company-management-identity-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .company-management-overview-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .company-management-small-action {
+    width: 100%;
+  }
+
+  .company-management-profile-progress-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .company-management-preview-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 6px 0;
+  }
+
+  .company-management-detail-highlight {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+  }
+
+  .company-management-detail-highlight
+    button {
+    grid-column: 2;
+    width: fit-content;
+  }
+
+  .company-management-modal-footer {
+    flex-direction: column;
+  }
+
+  .company-management-modal-footer
+    button {
+    width: 100%;
+  }
+
+  .company-management-toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    min-width: 0;
+  }
+}

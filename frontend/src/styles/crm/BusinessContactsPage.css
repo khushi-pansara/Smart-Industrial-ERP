@@ -1,0 +1,743 @@
+.business-contacts-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: var(--erp-text);
+}
+
+.business-contacts-page *,
+.business-contacts-page *::before,
+.business-contacts-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.business-contacts-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.business-contacts-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.business-contacts-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+}
+
+.business-contacts-header
+  > div
+  > p:last-child {
+  max-width: 790px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.business-contacts-primary-button {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 9px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--erp-green),
+      #8db91d
+    );
+  color: #021626;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ========================================
+   SUMMARY
+   ======================================== */
+
+.business-contacts-summary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.business-contacts-summary-card {
+  min-height: 102px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  gap: 11px;
+}
+
+.business-contacts-summary-card.total {
+  border-left: 4px solid #2563eb;
+}
+
+.business-contacts-summary-card.active {
+  border-left: 4px solid #16a34a;
+}
+
+.business-contacts-summary-card.potential {
+  border-left: 4px solid #f59e0b;
+}
+
+.business-contacts-summary-card.inactive {
+  border-left: 4px solid #64748b;
+}
+
+.business-contacts-summary-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
+.business-contacts-summary-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.business-contacts-summary-card h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.business-contacts-summary-card span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+/* ========================================
+   PANEL
+   ======================================== */
+
+.business-contacts-panel {
+  min-width: 0;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+
+.business-contacts-panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.business-contacts-panel-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.business-contacts-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.business-contacts-panel-header
+  > span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* ========================================
+   TOOLBAR
+   ======================================== */
+
+.business-contacts-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(320px, 1fr)
+    190px
+    145px;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.business-contacts-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.business-contacts-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.business-contacts-toolbar select {
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ========================================
+   TABLE
+   ======================================== */
+
+.business-contacts-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.business-contacts-table {
+  width: 100%;
+  min-width: 2050px;
+  border-collapse: collapse;
+}
+
+.business-contacts-table th {
+  padding: 11px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5eaf1;
+  color: #64748b;
+  text-align: left;
+  font-size: 8.2px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.business-contacts-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+  font-size: 8.8px;
+  white-space: nowrap;
+}
+
+.business-contacts-table
+  tbody
+  tr:hover {
+  background: #fbfcfd;
+}
+
+.business-contact-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.business-contact-relationship-tag,
+.business-contact-small-tag {
+  min-height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.4px;
+  font-weight: 900;
+}
+
+.business-contact-relationship-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.business-contact-small-tag {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.business-contact-status {
+  min-height: 23px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.business-contact-status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.business-contact-status.potential {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.business-contact-status.inactive {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.business-contacts-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: white;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.business-contacts-empty {
+  padding: 40px !important;
+  text-align: center !important;
+  color: #94a3b8 !important;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.business-contacts-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background:
+    rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.business-contacts-modal {
+  width: min(920px, 100%);
+  max-height:
+    calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: white;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.business-contacts-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.business-contacts-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.business-contacts-modal-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.business-contacts-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.business-contacts-modal-header
+  > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.business-contacts-modal-body {
+  padding: 20px;
+}
+
+/* ========================================
+   FORM
+   ======================================== */
+
+.business-contacts-form-grid,
+.business-contacts-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.business-contacts-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.business-contacts-form-field.full {
+  grid-column: 1 / -1;
+}
+
+.business-contacts-form-field
+  > span {
+  color: #475569;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.business-contacts-form-field input,
+.business-contacts-form-field select,
+.business-contacts-form-field textarea {
+  width: 100%;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 10.5px;
+}
+
+.business-contacts-form-field input,
+.business-contacts-form-field select {
+  height: 40px;
+  padding: 0 10px;
+}
+
+.business-contacts-form-field textarea {
+  min-height: 85px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.business-contacts-form-field input:focus,
+.business-contacts-form-field select:focus,
+.business-contacts-form-field textarea:focus {
+  border-color: var(--erp-green);
+  box-shadow:
+    0 0 0 3px
+    rgba(166, 206, 57, 0.1);
+}
+
+/* ========================================
+   PROFILE
+   ======================================== */
+
+.business-contact-profile {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.business-contact-profile-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 10px;
+  background: #ecfccb;
+  color: #4d7c0f;
+  display: grid;
+  place-items: center;
+}
+
+.business-contact-profile h3 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+/* ========================================
+   DETAILS
+   ======================================== */
+
+.business-contact-detail {
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.business-contact-detail.full {
+  grid-column: 1 / -1;
+}
+
+.business-contact-detail-label {
+  margin-bottom: 5px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.business-contact-detail-label span {
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.business-contact-detail strong {
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+/* ========================================
+   SUB SECTIONS
+   ======================================== */
+
+.business-contact-section {
+  margin-top: 17px;
+  padding-top: 16px;
+  border-top: 1px solid #edf1f5;
+}
+
+.business-contact-section-header {
+  margin-bottom: 10px;
+}
+
+.business-contact-section-header h3 {
+  margin: 0 0 3px;
+  color: #0f172a;
+  font-size: 12px;
+}
+
+.business-contact-section-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+.business-contact-people-list {
+  display: grid;
+  gap: 8px;
+}
+
+.business-contact-person-card {
+  padding: 10px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+  display: flex;
+  gap: 9px;
+}
+
+.business-contact-person-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  display: grid;
+  place-items: center;
+}
+
+.business-contact-person-card strong {
+  display: block;
+  color: #334155;
+  font-size: 8.8px;
+}
+
+.business-contact-person-card span {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 7.5px;
+}
+
+.business-contact-person-card p {
+  margin: 3px 0 0;
+  color: #94a3b8;
+  font-size: 7.3px;
+}
+
+.business-contact-empty-section {
+  padding: 18px;
+  border: 1px dashed #dce3ec;
+  border-radius: 9px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 8px;
+}
+
+.business-contact-tags-large {
+  margin-top: 8px;
+}
+
+.business-contact-muted {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.business-contacts-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.business-contacts-modal-footer
+  button {
+  height: 39px;
+  padding: 0 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.business-contacts-cancel-button {
+  border: 1px solid #dce3ec;
+  background: white;
+  color: #475569;
+}
+
+.business-contacts-save-button {
+  border: none;
+  background:
+    linear-gradient(
+      135deg,
+      var(--erp-green),
+      #8db91d
+    );
+  color: #021626;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1000px) {
+  .business-contacts-summary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .business-contacts-toolbar {
+    grid-template-columns:
+      minmax(250px, 1fr)
+      170px;
+  }
+
+  .business-contacts-toolbar
+    select:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .business-contacts-page {
+    padding: 18px;
+  }
+
+  .business-contacts-header {
+    flex-direction: column;
+  }
+
+  .business-contacts-primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .business-contacts-summary-grid,
+  .business-contacts-toolbar,
+  .business-contacts-form-grid,
+  .business-contacts-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .business-contacts-toolbar
+    select:last-child {
+    grid-column: auto;
+  }
+
+  .business-contacts-form-field.full,
+  .business-contact-detail.full {
+    grid-column: auto;
+  }
+
+  .business-contacts-modal-backdrop {
+    padding: 12px;
+  }
+}

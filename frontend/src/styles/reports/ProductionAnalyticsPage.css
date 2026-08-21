@@ -1,0 +1,1265 @@
+/* =========================================================
+   PRODUCTION ANALYTICS PAGE
+   ========================================================= */
+
+.production-analytics-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: var(--erp-text, #0f172a);
+}
+
+.production-analytics-page *,
+.production-analytics-page *::before,
+.production-analytics-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.production-analytics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.production-analytics-header > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.production-analytics-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.production-analytics-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.production-analytics-header
+  > div:first-child
+  > p:last-child {
+  max-width: 790px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.production-analytics-period {
+  min-width: 175px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ec;
+  border-radius: 11px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+}
+
+.production-analytics-period svg {
+  flex: 0 0 auto;
+  color: var(--erp-green, #84cc16);
+}
+
+.production-analytics-period div {
+  min-width: 0;
+}
+
+.production-analytics-period span {
+  display: block;
+  margin-bottom: 3px;
+  color: #94a3b8;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.production-analytics-period strong {
+  display: block;
+  color: #0f172a;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   KPI GRID
+   ========================================================= */
+
+.production-analytics-kpi-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.production-analytics-kpi-card {
+  min-width: 0;
+  min-height: 112px;
+  padding: 16px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.production-analytics-kpi-card.output {
+  border-left: 4px solid #16a34a;
+}
+
+.production-analytics-kpi-card.utilization {
+  border-left: 4px solid #7c3aed;
+}
+
+.production-analytics-kpi-card.efficiency {
+  border-left: 4px solid #2563eb;
+}
+
+.production-analytics-kpi-card.rejection {
+  border-left: 4px solid #dc2626;
+}
+
+.production-analytics-kpi-card.downtime {
+  border-left: 4px solid #0891b2;
+}
+
+.production-analytics-kpi-card.machines {
+  border-left: 4px solid #64748b;
+}
+
+.production-analytics-kpi-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
+.production-analytics-kpi-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.production-analytics-kpi-content > p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.production-analytics-kpi-content h3 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.production-analytics-kpi-bottom {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.production-analytics-kpi-bottom > span:first-child {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   GROWTH BADGES
+   ========================================================= */
+
+.production-growth-badge,
+.production-improvement-badge {
+  min-height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 7.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.production-growth-badge.positive,
+.production-improvement-badge {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.production-growth-badge.negative {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+
+/* =========================================================
+   GENERAL PANEL
+   ========================================================= */
+
+.production-analytics-panel {
+  min-width: 0;
+  margin-bottom: 18px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.production-analytics-panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.production-analytics-panel-header > div {
+  min-width: 0;
+}
+
+.production-analytics-panel-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.production-analytics-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.production-analytics-panel-header > span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 8.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   MONTHLY PRODUCTION TREND
+   ========================================================= */
+
+.production-analytics-month-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.production-analytics-month-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fbfcfd;
+}
+
+.production-analytics-month-top {
+  min-height: 22px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.production-analytics-month-top > strong {
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.production-analytics-metric-row {
+  min-width: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.production-analytics-metric-row:last-child {
+  border-bottom: none;
+}
+
+.production-analytics-metric-row span {
+  min-width: 0;
+  color: #64748b;
+  font-size: 8px;
+}
+
+.production-analytics-metric-row strong {
+  color: #334155;
+  font-size: 8.3px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   MACHINE PERFORMANCE TOOLBAR
+   ========================================================= */
+
+.production-analytics-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(280px, 1fr)
+    170px;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.production-analytics-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.production-analytics-search:focus-within {
+  border-color: #94a3b8;
+}
+
+.production-analytics-search svg {
+  flex: 0 0 auto;
+}
+
+.production-analytics-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #334155;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.production-analytics-search input::placeholder {
+  color: #94a3b8;
+}
+
+.production-analytics-toolbar select {
+  width: 100%;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   MACHINE PERFORMANCE TABLE
+   ========================================================= */
+
+.production-analytics-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.production-analytics-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+}
+
+.production-analytics-table th {
+  padding: 11px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5eaf1;
+  color: #64748b;
+  text-align: left;
+  font-size: 8.1px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.production-analytics-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+  font-size: 8.8px;
+  white-space: nowrap;
+}
+
+.production-analytics-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.production-analytics-table tbody tr:hover {
+  background: #fbfcfd;
+}
+
+.production-analytics-table td strong {
+  color: #334155;
+}
+
+.production-analytics-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.production-analytics-view-button:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+
+/* =========================================================
+   MACHINE STATUS
+   ========================================================= */
+
+.production-machine-status {
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.production-machine-status.strong {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.production-machine-status.stable {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.production-machine-status.watch {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.production-machine-status.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+
+/* =========================================================
+   PLANNED VS ACTUAL PRODUCT GRID
+   ========================================================= */
+
+.production-analytics-product-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+
+.production-analytics-product-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fbfcfd;
+}
+
+.production-analytics-product-top {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.production-analytics-product-top > div {
+  min-width: 0;
+}
+
+.production-analytics-product-top p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.production-analytics-product-top h3 {
+  margin: 0 0 3px;
+  color: #0f172a;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.production-analytics-product-top
+  > div
+  > span {
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.production-completion-badge {
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.production-completion-badge.good {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.production-completion-badge.watch {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.production-completion-badge.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.production-analytics-product-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.production-analytics-product-stats > div {
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #edf1f5;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.production-analytics-product-stats span {
+  display: block;
+  margin-bottom: 4px;
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.production-analytics-product-stats strong {
+  display: block;
+  color: #334155;
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+.production-negative-value {
+  color: #dc2626 !important;
+}
+
+.production-positive-value {
+  color: #15803d !important;
+}
+
+.production-analytics-progress-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.production-analytics-progress-track > span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      90deg,
+      var(--erp-green, #84cc16),
+      #8db91d
+    );
+}
+
+
+/* =========================================================
+   DOWNTIME + ALERT DOUBLE GRID
+   ========================================================= */
+
+.production-analytics-double-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.production-analytics-double-grid
+  > .production-analytics-panel {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   DOWNTIME ANALYSIS
+   ========================================================= */
+
+.production-downtime-list {
+  padding: 7px 20px 18px;
+}
+
+.production-downtime-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.production-downtime-item:last-child {
+  border-bottom: none;
+}
+
+.production-downtime-top {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.production-downtime-top > div {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.production-downtime-top
+  > div
+  > strong {
+  color: #334155;
+  font-size: 9px;
+}
+
+.production-downtime-top
+  > div
+  > span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+.production-downtime-top
+  > strong {
+  flex: 0 0 auto;
+  color: #475569;
+  font-size: 8.5px;
+}
+
+.production-downtime-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.production-downtime-track > span {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      90deg,
+      #f59e0b,
+      #fbbf24
+    );
+}
+
+
+/* =========================================================
+   PRODUCTION ALERTS
+   ========================================================= */
+
+.production-alert-list {
+  padding: 7px 20px 18px;
+}
+
+.production-alert-item {
+  min-width: 0;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.production-alert-item:last-child {
+  border-bottom: none;
+}
+
+.production-alert-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.production-alert-icon.critical {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.production-alert-icon.high {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.production-alert-icon.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.production-alert-icon.low {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.production-alert-item > div:last-child {
+  min-width: 0;
+}
+
+.production-alert-top {
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.production-alert-top strong {
+  min-width: 0;
+  color: #334155;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.production-alert-top span {
+  flex: 0 0 auto;
+  min-height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.production-alert-item p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   MANAGEMENT INSIGHTS
+   ========================================================= */
+
+.production-analytics-insight-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.production-insight-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.production-insight-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.production-insight-card.positive
+  .production-insight-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.production-insight-card.attention
+  .production-insight-icon {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.production-insight-card.information
+  .production-insight-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.production-insight-card.critical
+  .production-insight-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.production-insight-card > div:last-child {
+  min-width: 0;
+}
+
+.production-insight-card strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.production-insight-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 8.3px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   MACHINE DETAIL MODAL
+   ========================================================= */
+
+.production-analytics-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.production-analytics-modal {
+  width: min(780px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.production-analytics-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.production-analytics-modal-header
+  > div {
+  min-width: 0;
+}
+
+.production-analytics-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green, #84cc16);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.production-analytics-modal-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.production-analytics-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.production-analytics-modal-header
+  > button {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.production-analytics-modal-header
+  > button:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.production-analytics-modal-body {
+  padding: 20px;
+}
+
+
+/* =========================================================
+   MACHINE PROFILE INSIDE MODAL
+   ========================================================= */
+
+.production-machine-profile {
+  margin-bottom: 16px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.production-machine-profile-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.production-machine-profile > div:last-child {
+  min-width: 0;
+}
+
+.production-machine-profile h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.production-machine-profile p {
+  margin: 0 0 7px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   MODAL DETAILS
+   ========================================================= */
+
+.production-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.production-detail {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.production-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.production-detail strong {
+  display: block;
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   MODAL MACHINE INSIGHT
+   ========================================================= */
+
+.production-machine-insight {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.production-machine-insight > svg {
+  flex: 0 0 auto;
+  color: var(--erp-green, #84cc16);
+}
+
+.production-machine-insight > div {
+  min-width: 0;
+}
+
+.production-machine-insight strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.production-machine-insight p {
+  margin: 0;
+  color: #64748b;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.production-analytics-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: #ffffff;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.production-analytics-modal-footer button {
+  height: 39px;
+  padding: 0 15px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.production-analytics-modal-footer
+  button:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+
+/* =========================================================
+   RESPONSIVE - LARGE LAPTOP
+   ========================================================= */
+
+@media (max-width: 1250px) {
+  .production-analytics-kpi-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .production-analytics-month-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .production-analytics-product-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  .production-analytics-double-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .production-analytics-toolbar {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      150px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .production-analytics-page {
+    padding: 18px;
+  }
+
+  .production-analytics-header {
+    flex-direction: column;
+  }
+
+  .production-analytics-period {
+    width: 100%;
+  }
+
+  .production-analytics-kpi-grid,
+  .production-analytics-month-grid,
+  .production-analytics-product-grid,
+  .production-analytics-toolbar,
+  .production-analytics-insight-grid,
+  .production-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .production-analytics-panel-header {
+    align-items: flex-start;
+  }
+
+  .production-analytics-modal-backdrop {
+    padding: 12px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .production-analytics-page {
+    padding: 14px;
+  }
+
+  .production-analytics-header h1 {
+    font-size: 24px;
+  }
+
+  .production-analytics-panel-header,
+  .production-analytics-month-grid,
+  .production-analytics-product-grid,
+  .production-analytics-toolbar,
+  .production-downtime-list,
+  .production-alert-list {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .production-analytics-product-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .production-alert-top {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,574 @@
+.sales-returns-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: var(--erp-text);
+}
+
+.sales-returns-page *,
+.sales-returns-page *::before,
+.sales-returns-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.sales-returns-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.sales-returns-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sales-returns-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+}
+
+.sales-returns-header
+  > div
+  > p:last-child {
+  max-width: 760px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.sales-returns-primary-button {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 9px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--erp-green),
+      #8db91d
+    );
+  color: #021626;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ========================================
+   SUMMARY
+   ======================================== */
+
+.sales-returns-summary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sales-returns-summary-card {
+  min-height: 102px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  gap: 11px;
+}
+
+.sales-returns-summary-card.total {
+  border-left: 4px solid #2563eb;
+}
+
+.sales-returns-summary-card.process {
+  border-left: 4px solid #f59e0b;
+}
+
+.sales-returns-summary-card.closed {
+  border-left: 4px solid #16a34a;
+}
+
+.sales-returns-summary-card.pending {
+  border-left: 4px solid #dc2626;
+}
+
+.sales-returns-summary-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
+.sales-returns-summary-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.sales-returns-summary-card h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.sales-returns-summary-card span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+/* ========================================
+   PANEL
+   ======================================== */
+
+.sales-returns-panel {
+  min-width: 0;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+
+.sales-returns-panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.sales-returns-panel-header h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.sales-returns-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.sales-returns-panel-header > span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* ========================================
+   TOOLBAR
+   ======================================== */
+
+.sales-returns-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(300px, 1fr)
+    180px;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.sales-returns-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.sales-returns-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.sales-returns-toolbar select {
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ========================================
+   TABLE
+   ======================================== */
+
+.sales-returns-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sales-returns-table {
+  width: 100%;
+  min-width: 2050px;
+  border-collapse: collapse;
+}
+
+.sales-returns-table th {
+  padding: 11px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5eaf1;
+  color: #64748b;
+  text-align: left;
+  font-size: 8.2px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.sales-returns-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+  font-size: 8.8px;
+  white-space: nowrap;
+}
+
+.sales-returns-table
+  tbody
+  tr:hover {
+  background: #fbfcfd;
+}
+
+.sales-return-qty {
+  color: #dc2626;
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+
+.sales-return-inspection,
+.sales-return-settlement,
+.sales-return-stock,
+.sales-return-status {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.sales-return-inspection.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sales-return-inspection.partially-approved {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.sales-return-inspection.pending {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.sales-return-settlement.completed,
+.sales-return-stock.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sales-return-settlement.pending,
+.sales-return-stock.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.sales-return-status.under-process {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.sales-return-status.closed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sales-return-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: white;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.sales-returns-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background:
+    rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sales-returns-modal {
+  width: min(850px, 100%);
+  max-height:
+    calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: white;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.sales-returns-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sales-returns-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.sales-returns-modal-header h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.sales-returns-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.sales-returns-modal-header > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.sales-returns-modal-body {
+  padding: 20px;
+}
+
+.sales-returns-form-grid,
+.sales-returns-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.sales-returns-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sales-returns-form-field.full {
+  grid-column: 1 / -1;
+}
+
+.sales-returns-form-field > span {
+  color: #475569;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.sales-returns-form-field input,
+.sales-returns-form-field select,
+.sales-returns-form-field textarea {
+  width: 100%;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 10.5px;
+}
+
+.sales-returns-form-field input,
+.sales-returns-form-field select {
+  height: 40px;
+  padding: 0 10px;
+}
+
+.sales-returns-form-field textarea {
+  min-height: 85px;
+  padding: 10px;
+  resize: vertical;
+}
+
+.sales-returns-form-field input:focus,
+.sales-returns-form-field select:focus,
+.sales-returns-form-field textarea:focus {
+  border-color: var(--erp-green);
+  box-shadow:
+    0 0 0 3px
+    rgba(166, 206, 57, 0.1);
+}
+
+.sales-return-detail {
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.sales-return-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.sales-return-detail strong {
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.sales-returns-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sales-returns-modal-footer button {
+  height: 39px;
+  padding: 0 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.sales-returns-cancel-button {
+  border: 1px solid #dce3ec;
+  background: white;
+  color: #475569;
+}
+
+.sales-returns-save-button {
+  border: none;
+  background:
+    linear-gradient(
+      135deg,
+      var(--erp-green),
+      #8db91d
+    );
+  color: #021626;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1000px) {
+  .sales-returns-summary-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .sales-returns-page {
+    padding: 18px;
+  }
+
+  .sales-returns-header {
+    flex-direction: column;
+  }
+
+  .sales-returns-primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sales-returns-summary-grid,
+  .sales-returns-toolbar,
+  .sales-returns-form-grid,
+  .sales-returns-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sales-returns-form-field.full {
+    grid-column: auto;
+  }
+
+  .sales-returns-modal-backdrop {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,918 @@
+.analytics-overview-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: var(--erp-text);
+}
+
+.analytics-overview-page *,
+.analytics-overview-page *::before,
+.analytics-overview-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.analytics-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.analytics-overview-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.analytics-overview-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+}
+
+.analytics-overview-header
+  > div
+  > p:last-child {
+  max-width: 790px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.analytics-overview-header-status {
+  min-width: 170px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ec;
+  border-radius: 11px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #334155;
+}
+
+.analytics-overview-header-status svg {
+  color: var(--erp-green);
+}
+
+.analytics-overview-header-status span {
+  display: block;
+  margin-bottom: 3px;
+  color: #94a3b8;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.analytics-overview-header-status strong {
+  color: #0f172a;
+  font-size: 12px;
+}
+
+/* ========================================
+   KPI GRID
+   ======================================== */
+
+.analytics-overview-kpi-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.analytics-overview-kpi-card {
+  min-width: 0;
+  min-height: 112px;
+  padding: 16px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: white;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.analytics-overview-kpi-card.sales {
+  border-left: 4px solid #16a34a;
+}
+
+.analytics-overview-kpi-card.purchase {
+  border-left: 4px solid #2563eb;
+}
+
+.analytics-overview-kpi-card.receivable {
+  border-left: 4px solid #f59e0b;
+}
+
+.analytics-overview-kpi-card.payable {
+  border-left: 4px solid #8b5cf6;
+}
+
+.analytics-overview-kpi-card.production {
+  border-left: 4px solid #0891b2;
+}
+
+.analytics-overview-kpi-card.inventory {
+  border-left: 4px solid #0f766e;
+}
+
+.analytics-overview-kpi-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
+.analytics-overview-kpi-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.analytics-overview-kpi-content > p {
+  margin: 0 0 6px;
+  color: #64748b;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.analytics-overview-kpi-content h3 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.analytics-overview-kpi-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analytics-overview-kpi-bottom > span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+.analytics-overview-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  font-size: 7.5px;
+  font-weight: 900;
+}
+
+.analytics-overview-change.positive {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.analytics-overview-change.negative {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ========================================
+   OPERATION GRID
+   ======================================== */
+
+.analytics-overview-operation-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.analytics-overview-operation-card {
+  min-height: 96px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.analytics-overview-operation-card.orders {
+  border-left: 4px solid #2563eb;
+}
+
+.analytics-overview-operation-card.delayed {
+  border-left: 4px solid #dc2626;
+}
+
+.analytics-overview-operation-card.crm {
+  border-left: 4px solid #7c3aed;
+}
+
+.analytics-overview-operation-card.stock {
+  border-left: 4px solid #f59e0b;
+}
+
+.analytics-overview-operation-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.analytics-overview-operation-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.analytics-overview-operation-card h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.analytics-overview-operation-card span {
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+/* ========================================
+   PANEL
+   ======================================== */
+
+.analytics-overview-panel {
+  min-width: 0;
+  margin-bottom: 18px;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: white;
+  overflow: hidden;
+}
+
+.analytics-overview-panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.analytics-overview-panel-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.analytics-overview-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.analytics-overview-panel-header > span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 8.5px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ========================================
+   TREND GRID
+   ======================================== */
+
+.analytics-overview-trend-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 20px 20px;
+}
+
+.analytics-overview-trend-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #edf1f5;
+  border-radius: 11px;
+  background: #fbfcfd;
+}
+
+.analytics-overview-trend-month {
+  margin-bottom: 11px;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.analytics-overview-trend-row {
+  padding: 8px 0;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analytics-overview-trend-row:last-child {
+  border-bottom: none;
+}
+
+.analytics-overview-trend-row > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+}
+
+.analytics-overview-trend-row span {
+  font-size: 8px;
+}
+
+.analytics-overview-trend-row strong {
+  color: #334155;
+  font-size: 8.2px;
+  text-align: right;
+}
+
+/* ========================================
+   TOOLBAR
+   ======================================== */
+
+.analytics-overview-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(280px, 1fr)
+    180px;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.analytics-overview-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.analytics-overview-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.analytics-overview-toolbar select {
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ========================================
+   TABLE
+   ======================================== */
+
+.analytics-overview-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.analytics-overview-table {
+  width: 100%;
+  min-width: 1040px;
+  border-collapse: collapse;
+}
+
+.analytics-overview-table th {
+  padding: 11px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5eaf1;
+  color: #64748b;
+  text-align: left;
+  font-size: 8.2px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.analytics-overview-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf1f5;
+  color: #475569;
+  font-size: 8.8px;
+  white-space: nowrap;
+}
+
+.analytics-overview-table tbody tr:hover {
+  background: #fbfcfd;
+}
+
+.analytics-overview-module-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.analytics-overview-module-name svg {
+  color: #64748b;
+}
+
+.analytics-overview-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: white;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   HEALTH BADGES
+   ======================================== */
+
+.analytics-overview-health-badge {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.analytics-overview-health-badge.good {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.analytics-overview-health-badge.watch {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.analytics-overview-health-badge.action {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ========================================
+   BOTTOM GRID
+   ======================================== */
+
+.analytics-overview-bottom-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  gap: 18px;
+}
+
+.analytics-overview-alert-panel,
+.analytics-overview-activity-panel {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   ALERTS
+   ======================================== */
+
+.analytics-overview-alert-list {
+  padding: 8px 20px 16px;
+}
+
+.analytics-overview-alert-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.analytics-overview-alert-item:last-child {
+  border-bottom: none;
+}
+
+.analytics-overview-alert-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.analytics-overview-alert-icon.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.analytics-overview-alert-icon.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.analytics-overview-alert-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.analytics-overview-alert-top strong {
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.analytics-overview-alert-top span {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 7px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.analytics-overview-alert-item p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 8.3px;
+  line-height: 1.45;
+}
+
+/* ========================================
+   ACTIVITY
+   ======================================== */
+
+.analytics-overview-activity-list {
+  padding: 8px 20px 16px;
+}
+
+.analytics-overview-activity-item {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.analytics-overview-activity-item:last-child {
+  border-bottom: none;
+}
+
+.analytics-overview-activity-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.analytics-overview-activity-content {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.analytics-overview-activity-content strong {
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.analytics-overview-activity-content p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 8px;
+}
+
+.analytics-overview-activity-meta {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.analytics-overview-activity-meta span {
+  display: block;
+  margin-bottom: 4px;
+  color: #94a3b8;
+  font-size: 7.5px;
+}
+
+.analytics-overview-activity-meta strong {
+  color: #0f172a;
+  font-size: 8.5px;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.analytics-overview-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analytics-overview-modal {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: white;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.analytics-overview-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.analytics-overview-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.analytics-overview-modal-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.analytics-overview-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.analytics-overview-modal-header > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.analytics-overview-modal-body {
+  padding: 20px;
+}
+
+.analytics-overview-health-profile {
+  margin-bottom: 16px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.analytics-overview-health-profile-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.analytics-overview-health-profile h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.analytics-overview-health-profile p {
+  margin: 0 0 7px;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.analytics-overview-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.analytics-overview-detail {
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.analytics-overview-detail.full {
+  grid-column: 1 / -1;
+}
+
+.analytics-overview-detail span {
+  display: block;
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.analytics-overview-detail strong {
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+.analytics-overview-info-box {
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  background: #f8fafc;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #475569;
+}
+
+.analytics-overview-info-box svg {
+  flex: 0 0 auto;
+  color: var(--erp-green);
+}
+
+.analytics-overview-info-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #334155;
+  font-size: 9.5px;
+}
+
+.analytics-overview-info-box p {
+  margin: 0;
+  color: #64748b;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+
+.analytics-overview-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.analytics-overview-modal-footer button {
+  height: 39px;
+  padding: 0 15px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1250px) {
+  .analytics-overview-kpi-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-overview-trend-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .analytics-overview-operation-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .analytics-overview-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .analytics-overview-page {
+    padding: 18px;
+  }
+
+  .analytics-overview-header {
+    flex-direction: column;
+  }
+
+  .analytics-overview-header-status {
+    width: 100%;
+  }
+
+  .analytics-overview-kpi-grid,
+  .analytics-overview-operation-grid,
+  .analytics-overview-trend-grid,
+  .analytics-overview-toolbar,
+  .analytics-overview-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-overview-detail.full {
+    grid-column: auto;
+  }
+
+  .analytics-overview-panel-header {
+    align-items: flex-start;
+  }
+
+  .analytics-overview-activity-content {
+    flex-direction: column;
+  }
+
+  .analytics-overview-activity-meta {
+    text-align: left;
+  }
+
+  .analytics-overview-modal-backdrop {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,751 @@
+.relationship-history-page {
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  color: var(--erp-text);
+}
+
+.relationship-history-page *,
+.relationship-history-page *::before,
+.relationship-history-page *::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.relationship-history-header {
+  margin-bottom: 24px;
+}
+
+.relationship-history-eyebrow {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.relationship-history-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+}
+
+.relationship-history-header
+  > div
+  > p:last-child {
+  max-width: 850px;
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   SUMMARY
+   ======================================== */
+
+.relationship-history-summary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.relationship-history-summary-card {
+  min-height: 102px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  gap: 11px;
+}
+
+.relationship-history-summary-card.total {
+  border-left: 4px solid #2563eb;
+}
+
+.relationship-history-summary-card.crm {
+  border-left: 4px solid #7c3aed;
+}
+
+.relationship-history-summary-card.sales {
+  border-left: 4px solid #16a34a;
+}
+
+.relationship-history-summary-card.purchase {
+  border-left: 4px solid #f59e0b;
+}
+
+.relationship-history-summary-card.value {
+  border-left: 4px solid #0891b2;
+}
+
+.relationship-history-summary-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #334155;
+  display: grid;
+  place-items: center;
+}
+
+.relationship-history-summary-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.relationship-history-summary-card h3 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.relationship-history-summary-card span {
+  color: #94a3b8;
+  font-size: 7.8px;
+}
+
+/* ========================================
+   PANEL
+   ======================================== */
+
+.relationship-history-panel {
+  min-width: 0;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+
+.relationship-history-panel-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf1f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.relationship-history-panel-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.relationship-history-panel-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.relationship-history-panel-header
+  > span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* ========================================
+   TOOLBAR
+   ======================================== */
+
+.relationship-history-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(320px, 1fr)
+    190px
+    165px
+    145px;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.relationship-history-search {
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+}
+
+.relationship-history-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.relationship-history-toolbar select {
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* ========================================
+   TIMELINE
+   ======================================== */
+
+.relationship-history-timeline {
+  padding: 20px;
+}
+
+.relationship-history-item {
+  display: grid;
+  grid-template-columns:
+    42px minmax(0, 1fr);
+}
+
+.relationship-history-line-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.relationship-history-event-icon {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  display: grid;
+  place-items: center;
+}
+
+.relationship-history-event-icon.payment {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.relationship-history-event-icon.quotation {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.relationship-history-event-icon.sales-order {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.relationship-history-event-icon.purchase-order {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.relationship-history-event-icon.invoice {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.relationship-history-event-icon.enquiry,
+.relationship-history-event-icon.follow-up,
+.relationship-history-event-icon.call,
+.relationship-history-event-icon.meeting {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.relationship-history-event-icon.transport {
+  background: #cffafe;
+  color: #0e7490;
+}
+
+.relationship-history-event-icon.return {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.relationship-history-line {
+  width: 1px;
+  min-height: 30px;
+  flex: 1;
+  background: #e2e8f0;
+}
+
+.relationship-history-item:last-child
+  .relationship-history-line {
+  display: none;
+}
+
+.relationship-history-card {
+  margin: 0 0 14px 8px;
+  padding: 15px;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.relationship-history-card:hover {
+  border-color: #d7dfeb;
+  box-shadow:
+    0 6px 18px
+    rgba(15, 23, 42, 0.04);
+}
+
+.relationship-history-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.relationship-history-meta {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.relationship-history-meta
+  > span {
+  color: #94a3b8;
+  font-size: 7.7px;
+  font-weight: 700;
+}
+
+.relationship-history-card h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 12px;
+}
+
+.relationship-history-company {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 8.3px;
+}
+
+.relationship-history-description {
+  margin: 10px 0;
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.relationship-history-card-footer {
+  padding-top: 10px;
+  border-top: 1px solid #edf1f5;
+  display: grid;
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.relationship-history-card-footer
+  > div
+  > span {
+  display: block;
+  margin-bottom: 4px;
+  color: #94a3b8;
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.relationship-history-card-footer
+  > div
+  > strong {
+  color: #475569;
+  font-size: 8px;
+}
+
+/* ========================================
+   MODULE BADGES
+   ======================================== */
+
+.relationship-history-module {
+  min-height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.2px;
+  font-weight: 900;
+}
+
+.relationship-history-module.crm {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.relationship-history-module.sales {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.relationship-history-module.purchase {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.relationship-history-module.orders {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* ========================================
+   STATUS
+   ======================================== */
+
+.relationship-history-status {
+  min-height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.2px;
+  font-weight: 900;
+}
+
+.relationship-history-status.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.relationship-history-status.open {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.relationship-history-status.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ========================================
+   VIEW BUTTON
+   ======================================== */
+
+.relationship-history-view-button {
+  min-height: 29px;
+  padding: 0 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 7px;
+  background: white;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.relationship-history-empty {
+  padding: 45px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.relationship-history-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  padding: 24px;
+  background:
+    rgba(15, 23, 42, 0.46);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.relationship-history-modal {
+  width: min(900px, 100%);
+  max-height:
+    calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 17px;
+  background: white;
+  box-shadow:
+    0 25px 70px
+    rgba(15, 23, 42, 0.22);
+}
+
+.relationship-history-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px 20px;
+  border-bottom: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.relationship-history-modal-header p {
+  margin: 0 0 4px;
+  color: var(--erp-green);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.relationship-history-modal-header h2 {
+  margin: 0 0 4px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.relationship-history-modal-header span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.relationship-history-modal-header
+  > button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.relationship-history-modal-body {
+  padding: 20px;
+}
+
+/* ========================================
+   PROFILE
+   ======================================== */
+
+.relationship-history-profile {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fbfcfd;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.relationship-history-profile-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 10px;
+  background: #ecfccb;
+  color: #4d7c0f;
+  display: grid;
+  place-items: center;
+}
+
+.relationship-history-profile h3 {
+  margin: 0 0 3px;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.relationship-history-profile p {
+  margin: 0 0 7px;
+  color: #64748b;
+  font-size: 8.5px;
+}
+
+.relationship-history-profile-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   DETAILS
+   ======================================== */
+
+.relationship-history-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.relationship-history-detail {
+  padding: 11px;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.relationship-history-detail.full {
+  grid-column: 1 / -1;
+}
+
+.relationship-history-detail-label {
+  margin-bottom: 5px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.relationship-history-detail-label span {
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.relationship-history-detail strong {
+  color: #334155;
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   INFO BOX
+   ======================================== */
+
+.relationship-history-info-box {
+  margin-top: 16px;
+  padding: 13px;
+  border: 1px solid #d9e7b1;
+  border-radius: 9px;
+  background: #fbfff3;
+  color: #4d7c0f;
+  display: flex;
+  gap: 9px;
+}
+
+.relationship-history-info-box strong {
+  display: block;
+  color: #334155;
+  font-size: 9px;
+}
+
+.relationship-history-info-box p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+/* ========================================
+   MODAL FOOTER
+   ======================================== */
+
+.relationship-history-modal-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 20px;
+  border-top: 1px solid #edf2f7;
+  background: white;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.relationship-history-close-button {
+  height: 39px;
+  padding: 0 15px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .relationship-history-summary-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .relationship-history-card-footer {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 950px) {
+  .relationship-history-toolbar {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .relationship-history-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .relationship-history-page {
+    padding: 18px;
+  }
+
+  .relationship-history-summary-grid,
+  .relationship-history-toolbar,
+  .relationship-history-detail-grid,
+  .relationship-history-card-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .relationship-history-search {
+    grid-column: auto;
+  }
+
+  .relationship-history-detail.full {
+    grid-column: auto;
+  }
+
+  .relationship-history-card-top {
+    flex-direction: column;
+  }
+
+  .relationship-history-view-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .relationship-history-modal-backdrop {
+    padding: 12px;
+  }
+}

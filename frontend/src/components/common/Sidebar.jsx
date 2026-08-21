@@ -32,7 +32,8 @@ import brandConfig from "../../config/brandConfig";
 import featureConfig from "../../config/featureConfig";
 
 function Sidebar() {
-  const location = useLocation();
+  const location =
+    useLocation();
 
   /* ========================================
      ACTIVE ROUTES
@@ -53,81 +54,310 @@ function Sidebar() {
       "/home/inventory"
     );
 
+  const salesRouteActive =
+    location.pathname.startsWith(
+      "/home/sales"
+    );
+
+  const purchaseRouteActive =
+    location.pathname.startsWith(
+      "/home/purchase"
+    );
+
+  const crmRouteActive =
+    location.pathname.startsWith(
+      "/home/crm"
+    );
+
+  const reportsRouteActive =
+    location.pathname.startsWith(
+      "/home/reports"
+    );
+
+  const settingsRouteActive =
+    location.pathname.startsWith(
+      "/home/settings"
+    );
+
+  const userManagementRouteActive =
+    location.pathname.startsWith(
+      "/home/user-management"
+    );
+
+  const companyManagementRouteActive =
+    location.pathname.startsWith(
+      "/home/company-management"
+    );
+
   /* ========================================
-     DROPDOWN STATES
+     CURRENT MODULE
      ======================================== */
 
-  const [ordersOpen, setOrdersOpen] =
-    useState(ordersRouteActive);
+  const getCurrentModule =
+    () => {
+      if (
+        ordersRouteActive
+      ) {
+        return "orders";
+      }
+
+      if (
+        productionRouteActive
+      ) {
+        return "production";
+      }
+
+      if (
+        inventoryRouteActive
+      ) {
+        return "inventory";
+      }
+
+      if (
+        salesRouteActive
+      ) {
+        return "sales";
+      }
+
+      if (
+        purchaseRouteActive
+      ) {
+        return "purchase";
+      }
+
+      if (
+        crmRouteActive
+      ) {
+        return "crm";
+      }
+
+      if (
+        reportsRouteActive
+      ) {
+        return "reports";
+      }
+
+      if (
+        settingsRouteActive
+      ) {
+        return "settings";
+      }
+
+      if (
+        userManagementRouteActive
+      ) {
+        return "userManagement";
+      }
+
+      if (
+        companyManagementRouteActive
+      ) {
+        return "companyManagement";
+      }
+
+      return null;
+    };
+
+  /* ========================================
+     ONE OPEN DROPDOWN
+     ======================================== */
 
   const [
-    productionOpen,
-    setProductionOpen,
-  ] = useState(productionRouteActive);
+    openSection,
+    setOpenSection,
+  ] = useState(
+    getCurrentModule
+  );
 
-  const [
-    inventoryOpen,
-    setInventoryOpen,
-  ] = useState(inventoryRouteActive);
+  const ordersOpen =
+    openSection ===
+    "orders";
+
+  const productionOpen =
+    openSection ===
+    "production";
+
+  const inventoryOpen =
+    openSection ===
+    "inventory";
+
+  const salesOpen =
+    openSection ===
+    "sales";
+
+  const purchaseOpen =
+    openSection ===
+    "purchase";
+
+  const crmOpen =
+    openSection ===
+    "crm";
+
+  const reportsOpen =
+    openSection ===
+    "reports";
+
+  const settingsOpen =
+    openSection ===
+    "settings";
+
+  const userManagementOpen =
+    openSection ===
+    "userManagement";
+
+  const companyManagementOpen =
+    openSection ===
+    "companyManagement";
 
   /* ========================================
-     KEEP CURRENT MODULE OPEN
+     AUTO OPEN CURRENT MODULE
      ======================================== */
 
   useEffect(() => {
-    if (ordersRouteActive) {
-      setOrdersOpen(true);
-    }
-  }, [ordersRouteActive]);
+    const pathname =
+      location.pathname;
 
-  useEffect(() => {
-    if (productionRouteActive) {
-      setProductionOpen(true);
+    if (
+      pathname.startsWith(
+        "/home/orders"
+      )
+    ) {
+      setOpenSection(
+        "orders"
+      );
+      return;
     }
-  }, [productionRouteActive]);
 
-  useEffect(() => {
-    if (inventoryRouteActive) {
-      setInventoryOpen(true);
+    if (
+      pathname.startsWith(
+        "/home/production"
+      )
+    ) {
+      setOpenSection(
+        "production"
+      );
+      return;
     }
-  }, [inventoryRouteActive]);
+
+    if (
+      pathname.startsWith(
+        "/home/inventory"
+      )
+    ) {
+      setOpenSection(
+        "inventory"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/sales"
+      )
+    ) {
+      setOpenSection(
+        "sales"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/purchase"
+      )
+    ) {
+      setOpenSection(
+        "purchase"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/crm"
+      )
+    ) {
+      setOpenSection(
+        "crm"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/reports"
+      )
+    ) {
+      setOpenSection(
+        "reports"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/settings"
+      )
+    ) {
+      setOpenSection(
+        "settings"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/user-management"
+      )
+    ) {
+      setOpenSection(
+        "userManagement"
+      );
+      return;
+    }
+
+    if (
+      pathname.startsWith(
+        "/home/company-management"
+      )
+    ) {
+      setOpenSection(
+        "companyManagement"
+      );
+      return;
+    }
+
+    setOpenSection(
+      null
+    );
+  }, [
+    location.pathname,
+  ]);
 
   /* ========================================
-     DROPDOWN TOGGLES
+     DROPDOWN CONTROL
      ======================================== */
 
-  const handleOrdersToggle = () => {
-    if (ordersRouteActive) {
-      return;
-    }
-
-    setOrdersOpen(
-      (currentState) =>
-        !currentState
+  const toggleSection = (
+    section
+  ) => {
+    setOpenSection(
+      (
+        currentSection
+      ) =>
+        currentSection ===
+        section
+          ? null
+          : section
     );
   };
 
-  const handleProductionToggle = () => {
-    if (productionRouteActive) {
-      return;
-    }
-
-    setProductionOpen(
-      (currentState) =>
-        !currentState
-    );
-  };
-
-  const handleInventoryToggle = () => {
-    if (inventoryRouteActive) {
-      return;
-    }
-
-    setInventoryOpen(
-      (currentState) =>
-        !currentState
-    );
-  };
+  const closeAllDropdowns =
+    () => {
+      setOpenSection(
+        null
+      );
+    };
 
   /* ========================================
      COMPANY INITIALS
@@ -173,7 +403,12 @@ function Sidebar() {
           <NavLink
             to="/home"
             end
-            className={({ isActive }) =>
+            onClick={
+              closeAllDropdowns
+            }
+            className={({
+              isActive,
+            }) =>
               `nav-item ${
                 isActive
                   ? "active"
@@ -181,7 +416,9 @@ function Sidebar() {
               }`
             }
           >
-            <Home size={19} />
+            <Home
+              size={19}
+            />
 
             <span className="nav-item-label">
               Home
@@ -193,189 +430,83 @@ function Sidebar() {
             ORDERS
             ======================================== */}
 
-        {featureConfig.orders.enabled && (
-          <div
-            className={`sidebar-dropdown ${
-              ordersOpen
-                ? "open"
-                : ""
-            }`}
-          >
-            <button
-              type="button"
-              className={`nav-item nav-dropdown-trigger ${
-                ordersRouteActive
-                  ? "active"
-                  : ""
-              }`}
-              onClick={
-                handleOrdersToggle
-              }
-              aria-expanded={
-                ordersOpen
-              }
-              aria-controls="orders-dropdown-menu"
-            >
+        {featureConfig.orders
+          .enabled && (
+          <DropdownSection
+            label="Orders"
+            icon={
               <ClipboardList
                 size={19}
               />
-
-              <span className="nav-item-label">
-                Orders
-              </span>
-
-              <ChevronDown
-                size={15}
-                className={`dropdown-chevron ${
-                  ordersOpen
-                    ? "rotated"
-                    : ""
-                }`}
+            }
+            active={
+              ordersRouteActive
+            }
+            open={
+              ordersOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "orders"
+              )
+            }
+          >
+            {featureConfig.orders
+              .orderOverview && (
+              <SubNavLink
+                to="/home/orders/overview"
+                label="Order Overview"
               />
-            </button>
+            )}
 
-            <div
-              id="orders-dropdown-menu"
-              className={`sidebar-submenu ${
-                ordersOpen
-                  ? "visible"
-                  : ""
-              }`}
-            >
-              {featureConfig.orders
-                .orderOverview && (
-                <NavLink
-                  to="/home/orders/overview"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  Order Overview
-                </NavLink>
-              )}
+            {featureConfig.orders
+              .allOrders && (
+              <SubNavLink
+                to="/home/orders/all"
+                label="All Orders"
+              />
+            )}
 
-              {featureConfig.orders
-                .allOrders && (
-                <NavLink
-                  to="/home/orders/all"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  All Orders
-                </NavLink>
-              )}
+            {featureConfig.orders
+              .createOrder && (
+              <SubNavLink
+                to="/home/orders/create"
+                label="Create Order"
+              />
+            )}
 
-              {featureConfig.orders
-                .createOrder && (
-                <NavLink
-                  to="/home/orders/create"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  Create Order
-                </NavLink>
-              )}
+            {featureConfig.orders
+              .productionOrders && (
+              <SubNavLink
+                to="/home/orders/production"
+                label="Production Orders"
+              />
+            )}
 
-              {featureConfig.orders
-                .productionOrders && (
-                <NavLink
-                  to="/home/orders/production"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  Production Orders
-                </NavLink>
-              )}
+            {featureConfig.orders
+              .dispatchDelivery && (
+              <SubNavLink
+                to="/home/orders/dispatch"
+                label="Dispatch & Delivery"
+              />
+            )}
 
-              {featureConfig.orders
-                .dispatchDelivery && (
-                <NavLink
-                  to="/home/orders/dispatch"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  Dispatch & Delivery
-                </NavLink>
-              )}
+            {featureConfig.orders
+              .exceptionsAfterSales && (
+              <SubNavLink
+                to="/home/orders/exceptions"
+                label="Exceptions & After-Sales"
+              />
+            )}
 
-              {featureConfig.orders
-                .exceptionsAfterSales && (
-                <NavLink
-                  to="/home/orders/exceptions"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  Exceptions & After-Sales
-                </NavLink>
-              )}
-
-              {featureConfig.orders
-                .reportsHistory && (
-                <NavLink
-                  to="/home/orders/reports"
-                  className={({
-                    isActive,
-                  }) =>
-                    `submenu-item ${
-                      isActive
-                        ? "submenu-item-active"
-                        : ""
-                    }`
-                  }
-                >
-                  <span className="submenu-dot" />
-                  Order Reports & History
-                </NavLink>
-              )}
-            </div>
-          </div>
+            {featureConfig.orders
+              .reportsHistory && (
+              <SubNavLink
+                to="/home/orders/reports"
+                label="Order Reports & History"
+              />
+            )}
+          </DropdownSection>
         )}
 
         {/* ========================================
@@ -384,165 +515,60 @@ function Sidebar() {
 
         {featureConfig.production
           .enabled && (
-          <div
-            className={`sidebar-dropdown ${
-              productionOpen
-                ? "open"
-                : ""
-            }`}
-          >
-            <button
-              type="button"
-              className={`nav-item nav-dropdown-trigger ${
-                productionRouteActive
-                  ? "active"
-                  : ""
-              }`}
-              onClick={
-                handleProductionToggle
-              }
-              aria-expanded={
-                productionOpen
-              }
-              aria-controls="production-dropdown-menu"
-            >
-              <Factory size={19} />
-
-              <span className="nav-item-label">
-                Production
-              </span>
-
-              <ChevronDown
-                size={15}
-                className={`dropdown-chevron ${
-                  productionOpen
-                    ? "rotated"
-                    : ""
-                }`}
+          <DropdownSection
+            label="Production"
+            icon={
+              <Factory
+                size={19}
               />
-            </button>
+            }
+            active={
+              productionRouteActive
+            }
+            open={
+              productionOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "production"
+              )
+            }
+          >
+            <SubNavLink
+              to="/home/production/overview"
+              label="Production Overview"
+            />
 
-            <div
-              id="production-dropdown-menu"
-              className={`sidebar-submenu ${
-                productionOpen
-                  ? "visible"
-                  : ""
-              }`}
-            >
-              <NavLink
-                to="/home/production/overview"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Production Overview
-              </NavLink>
+            <SubNavLink
+              to="/home/production/planning"
+              label="Production Planning"
+            />
 
-              <NavLink
-                to="/home/production/planning"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Production Planning
-              </NavLink>
+            <SubNavLink
+              to="/home/production/machines"
+              label="Machine Allocation"
+            />
 
-              <NavLink
-                to="/home/production/machines"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Machine Allocation
-              </NavLink>
+            <SubNavLink
+              to="/home/production/entry"
+              label="Production Entry"
+            />
 
-              <NavLink
-                to="/home/production/entry"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Production Entry
-              </NavLink>
+            <SubNavLink
+              to="/home/production/wip"
+              label="Work in Progress"
+            />
 
-              <NavLink
-                to="/home/production/wip"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Work in Progress
-              </NavLink>
+            <SubNavLink
+              to="/home/production/quality"
+              label="Quality Check"
+            />
 
-              <NavLink
-                to="/home/production/quality"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Quality Check
-              </NavLink>
-
-              <NavLink
-                to="/home/production/history"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Production History
-              </NavLink>
-            </div>
-          </div>
+            <SubNavLink
+              to="/home/production/history"
+              label="Production History"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
@@ -551,160 +577,132 @@ function Sidebar() {
 
         {featureConfig.inventory
           .enabled && (
-          <div
-            className={`sidebar-dropdown ${
-              inventoryOpen
-                ? "open"
-                : ""
-            }`}
-          >
-            <button
-              type="button"
-              className={`nav-item nav-dropdown-trigger ${
-                inventoryRouteActive
-                  ? "active"
-                  : ""
-              }`}
-              onClick={
-                handleInventoryToggle
-              }
-              aria-expanded={
-                inventoryOpen
-              }
-              aria-controls="inventory-dropdown-menu"
-            >
-              <Warehouse size={19} />
-
-              <span className="nav-item-label">
-                Inventory
-              </span>
-
-              <ChevronDown
-                size={15}
-                className={`dropdown-chevron ${
-                  inventoryOpen
-                    ? "rotated"
-                    : ""
-                }`}
+          <DropdownSection
+            label="Inventory"
+            icon={
+              <Warehouse
+                size={19}
               />
-            </button>
+            }
+            active={
+              inventoryRouteActive
+            }
+            open={
+              inventoryOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "inventory"
+              )
+            }
+          >
+            <SubNavLink
+              to="/home/inventory/overview"
+              label="Inventory Overview"
+            />
 
-            <div
-              id="inventory-dropdown-menu"
-              className={`sidebar-submenu ${
-                inventoryOpen
-                  ? "visible"
-                  : ""
-              }`}
-            >
-              <NavLink
-                to="/home/inventory/overview"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Inventory Overview
-              </NavLink>
+            <SubNavLink
+              to="/home/inventory/raw-materials"
+              label="Raw Material Stock"
+            />
 
-              <NavLink
-                to="/home/inventory/raw-materials"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Raw Material Stock
-              </NavLink>
+            <SubNavLink
+              to="/home/inventory/finished-goods"
+              label="Finished Goods Stock"
+            />
 
-              <NavLink
-                to="/home/inventory/finished-goods"
-                className={({
-                  isActive,
-                }) =>
-                  `submenu-item ${
-                    isActive
-                      ? "submenu-item-active"
-                      : ""
-                  }`
-                }
-              >
-                <span className="submenu-dot" />
-                Finished Goods Stock
-              </NavLink>
+            <SubNavLink
+              to="/home/inventory/stock-entry"
+              label="Stock Entry"
+            />
 
-              <button
-                type="button"
-                className="submenu-item"
-              >
-                <span className="submenu-dot" />
-                Stock Entry
-              </button>
+            <SubNavLink
+              to="/home/inventory/stock-issue"
+              label="Stock Issue / Consumption"
+            />
 
-              <button
-                type="button"
-                className="submenu-item"
-              >
-                <span className="submenu-dot" />
-                Stock Issue / Consumption
-              </button>
+            <SubNavLink
+              to="/home/inventory/stock-transfer"
+              label="Stock Transfer"
+            />
 
-              <button
-                type="button"
-                className="submenu-item"
-              >
-                <span className="submenu-dot" />
-                Stock Transfer
-              </button>
+            <SubNavLink
+              to="/home/inventory/low-stock-alerts"
+              label="Low Stock & Alerts"
+            />
 
-              <button
-                type="button"
-                className="submenu-item"
-              >
-                <span className="submenu-dot" />
-                Low Stock & Alerts
-              </button>
-
-              <button
-                type="button"
-                className="submenu-item"
-              >
-                <span className="submenu-dot" />
-                Inventory History
-              </button>
-            </div>
-          </div>
+            <SubNavLink
+              to="/home/inventory/history"
+              label="Inventory History"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
             SALES
             ======================================== */}
 
-        {featureConfig.sales.enabled && (
-          <button
-            type="button"
-            className="nav-item"
+        {featureConfig.sales
+          .enabled && (
+          <DropdownSection
+            label="Sales"
+            icon={
+              <ShoppingCart
+                size={19}
+              />
+            }
+            active={
+              salesRouteActive
+            }
+            open={
+              salesOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "sales"
+              )
+            }
           >
-            <ShoppingCart size={19} />
+            <SubNavLink
+              to="/home/sales/overview"
+              label="Sales Overview"
+            />
 
-            <span className="nav-item-label">
-              Sales
-            </span>
+            <SubNavLink
+              to="/home/sales/orders"
+              label="Sales Orders"
+            />
 
-            <ChevronDown size={15} />
-          </button>
+            <SubNavLink
+              to="/home/sales/customers"
+              label="Customers"
+            />
+
+            <SubNavLink
+              to="/home/sales/quotations"
+              label="Quotations"
+            />
+
+            <SubNavLink
+              to="/home/sales/invoices"
+              label="Invoices"
+            />
+
+            <SubNavLink
+              to="/home/sales/payments"
+              label="Payments & Receivables"
+            />
+
+            <SubNavLink
+              to="/home/sales/returns"
+              label="Sales Returns"
+            />
+
+            <SubNavLink
+              to="/home/sales/history"
+              label="Sales History"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
@@ -713,33 +711,117 @@ function Sidebar() {
 
         {featureConfig.purchase
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <DropdownSection
+            label="Purchase"
+            icon={
+              <PackageSearch
+                size={19}
+              />
+            }
+            active={
+              purchaseRouteActive
+            }
+            open={
+              purchaseOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "purchase"
+              )
+            }
           >
-            <PackageSearch size={19} />
+            <SubNavLink
+              to="/home/purchase/overview"
+              label="Purchase Overview"
+            />
 
-            <span className="nav-item-label">
-              Purchase
-            </span>
-          </button>
+            <SubNavLink
+              to="/home/purchase/orders"
+              label="Purchase Orders"
+            />
+
+            <SubNavLink
+              to="/home/purchase/suppliers"
+              label="Suppliers"
+            />
+
+            <SubNavLink
+              to="/home/purchase/requests"
+              label="Purchase Requests"
+            />
+
+            <SubNavLink
+              to="/home/purchase/grn"
+              label="Purchase Entry / GRN"
+            />
+
+            <SubNavLink
+              to="/home/purchase/returns"
+              label="Purchase Returns"
+            />
+
+            <SubNavLink
+              to="/home/purchase/payments"
+              label="Payments & Payables"
+            />
+
+            <SubNavLink
+              to="/home/purchase/history"
+              label="Purchase History"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
             CRM
             ======================================== */}
 
-        {featureConfig.crm.enabled && (
-          <button
-            type="button"
-            className="nav-item"
+        {featureConfig.crm
+          .enabled && (
+          <DropdownSection
+            label="CRM"
+            icon={
+              <Users
+                size={19}
+              />
+            }
+            active={
+              crmRouteActive
+            }
+            open={
+              crmOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "crm"
+              )
+            }
           >
-            <Users size={19} />
+            <SubNavLink
+              to="/home/crm/overview"
+              label="CRM Overview"
+            />
 
-            <span className="nav-item-label">
-              CRM
-            </span>
-          </button>
+            <SubNavLink
+              to="/home/crm/contacts"
+              label="Business Contacts"
+            />
+
+            <SubNavLink
+              to="/home/crm/leads"
+              label="Leads & Opportunities"
+            />
+
+            <SubNavLink
+              to="/home/crm/activities"
+              label="Follow-ups & Activities"
+            />
+
+            <SubNavLink
+              to="/home/crm/history"
+              label="Relationship History"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
@@ -749,29 +831,86 @@ function Sidebar() {
         {featureConfig
           .reportsAnalytics
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <DropdownSection
+            label="Reports & Analytics"
+            icon={
+              <FileBarChart
+                size={19}
+              />
+            }
+            active={
+              reportsRouteActive
+            }
+            open={
+              reportsOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "reports"
+              )
+            }
           >
-            <FileBarChart size={19} />
+            <SubNavLink
+              to="/home/reports/overview"
+              label="Analytics Overview"
+            />
 
-            <span className="nav-item-label">
-              Reports & Analytics
-            </span>
-          </button>
+            <SubNavLink
+              to="/home/reports/sales"
+              label="Sales & Revenue Analytics"
+            />
+
+            <SubNavLink
+              to="/home/reports/production"
+              label="Production Analytics"
+            />
+
+            <SubNavLink
+              to="/home/reports/inventory"
+              label="Inventory Analytics"
+            />
+
+            <SubNavLink
+              to="/home/reports/purchase"
+              label="Purchase & Supplier Analytics"
+            />
+
+            <SubNavLink
+              to="/home/reports/crm"
+              label="CRM & Customer Analytics"
+            />
+
+            <SubNavLink
+              to="/home/reports/custom"
+              label="Custom Reports & Exports"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
-            AI ASSISTANT
+            AI BUSINESS ASSISTANT
             ======================================== */}
 
         {featureConfig.aiAssistant
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <NavLink
+            to="/home/ai-assistant"
+            onClick={
+              closeAllDropdowns
+            }
+            className={({
+              isActive,
+            }) =>
+              `nav-item ${
+                isActive
+                  ? "active"
+                  : ""
+              }`
+            }
           >
-            <Bot size={19} />
+            <Bot
+              size={19}
+            />
 
             <span className="nav-item-label">
               AI Business Assistant
@@ -780,7 +919,7 @@ function Sidebar() {
             <span className="new-badge">
               New
             </span>
-          </button>
+          </NavLink>
         )}
 
         {/* ========================================
@@ -789,11 +928,24 @@ function Sidebar() {
 
         {featureConfig.notifications
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <NavLink
+            to="/home/notifications"
+            onClick={
+              closeAllDropdowns
+            }
+            className={({
+              isActive,
+            }) =>
+              `nav-item ${
+                isActive
+                  ? "active"
+                  : ""
+              }`
+            }
           >
-            <Bell size={19} />
+            <Bell
+              size={19}
+            />
 
             <span className="nav-item-label">
               Notifications
@@ -802,7 +954,7 @@ function Sidebar() {
             <span className="count-badge">
               12
             </span>
-          </button>
+          </NavLink>
         )}
 
         {/* ========================================
@@ -811,16 +963,40 @@ function Sidebar() {
 
         {featureConfig.settings
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <DropdownSection
+            label="Settings"
+            icon={
+              <Settings
+                size={19}
+              />
+            }
+            active={
+              settingsRouteActive
+            }
+            open={
+              settingsOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "settings"
+              )
+            }
           >
-            <Settings size={19} />
+            <SubNavLink
+              to="/home/settings/general"
+              label="General Settings"
+            />
 
-            <span className="nav-item-label">
-              Settings
-            </span>
-          </button>
+            <SubNavLink
+              to="/home/settings/security"
+              label="Security & Preferences"
+            />
+
+            <SubNavLink
+              to="/home/settings/system"
+              label="System & Data"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
@@ -830,16 +1006,45 @@ function Sidebar() {
         {featureConfig
           .userManagement
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <DropdownSection
+            label="User Management"
+            icon={
+              <UserCog
+                size={19}
+              />
+            }
+            active={
+              userManagementRouteActive
+            }
+            open={
+              userManagementOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "userManagement"
+              )
+            }
           >
-            <UserCog size={19} />
+            <SubNavLink
+              to="/home/user-management/overview"
+              label="User Management Overview"
+            />
 
-            <span className="nav-item-label">
-              User Management
-            </span>
-          </button>
+            <SubNavLink
+              to="/home/user-management/users"
+              label="Users & Accounts"
+            />
+
+            <SubNavLink
+              to="/home/user-management/roles"
+              label="Roles & Permissions"
+            />
+
+            <SubNavLink
+              to="/home/user-management/access-activity"
+              label="Access Requests & Activity"
+            />
+          </DropdownSection>
         )}
 
         {/* ========================================
@@ -849,16 +1054,45 @@ function Sidebar() {
         {featureConfig
           .companyManagement
           .enabled && (
-          <button
-            type="button"
-            className="nav-item"
+          <DropdownSection
+            label="Company Management"
+            icon={
+              <Building2
+                size={19}
+              />
+            }
+            active={
+              companyManagementRouteActive
+            }
+            open={
+              companyManagementOpen
+            }
+            onToggle={() =>
+              toggleSection(
+                "companyManagement"
+              )
+            }
           >
-            <Building2 size={19} />
+            <SubNavLink
+              to="/home/company-management/overview"
+              label="Company Overview"
+            />
 
-            <span className="nav-item-label">
-              Company Management
-            </span>
-          </button>
+            <SubNavLink
+              to="/home/company-management/details-documents"
+              label="Company Details & Documents"
+            />
+
+            <SubNavLink
+              to="/home/company-management/locations"
+              label="Branches, Units & Locations"
+            />
+
+            <SubNavLink
+              to="/home/company-management/configuration"
+              label="Company Configuration"
+            />
+          </DropdownSection>
         )}
       </nav>
 
@@ -867,7 +1101,9 @@ function Sidebar() {
           ======================================== */}
 
       <div className="quick-access">
-        <h4>Quick Access</h4>
+        <h4>
+          Quick Access
+        </h4>
 
         {featureConfig.orders
           .createOrder && (
@@ -875,7 +1111,10 @@ function Sidebar() {
             to="/home/orders/create"
             className="quick-access-link"
           >
-            <Plus size={16} />
+            <Plus
+              size={16}
+            />
+
             Create Order
           </NavLink>
         )}
@@ -886,26 +1125,41 @@ function Sidebar() {
             to="/home/production/entry"
             className="quick-access-link"
           >
-            <Plus size={16} />
+            <Plus
+              size={16}
+            />
+
             Add Production
           </NavLink>
         )}
 
         {featureConfig.inventory
           .enabled && (
-          <button type="button">
-            <Plus size={16} />
+          <NavLink
+            to="/home/inventory/stock-entry"
+            className="quick-access-link"
+          >
+            <Plus
+              size={16}
+            />
+
             Stock Entry
-          </button>
+          </NavLink>
         )}
 
         {featureConfig
           .reportsAnalytics
           .enabled && (
-          <button type="button">
-            <FileBarChart size={16} />
+          <NavLink
+            to="/home/reports/custom"
+            className="quick-access-link"
+          >
+            <FileBarChart
+              size={16}
+            />
+
             Generate Report
-          </button>
+          </NavLink>
         )}
       </div>
 
@@ -915,7 +1169,9 @@ function Sidebar() {
 
       <div className="sidebar-user">
         <div className="user-avatar">
-          {companyInitials}
+          {
+            companyInitials
+          }
         </div>
 
         <div>
@@ -933,6 +1189,97 @@ function Sidebar() {
         </div>
       </div>
     </aside>
+  );
+}
+
+/* ========================================
+   REUSABLE DROPDOWN SECTION
+   ======================================== */
+
+function DropdownSection({
+  label,
+  icon,
+  active,
+  open,
+  onToggle,
+  children,
+}) {
+  return (
+    <div
+      className={`sidebar-dropdown ${
+        open
+          ? "open"
+          : ""
+      }`}
+    >
+      <button
+        type="button"
+        className={`nav-item nav-dropdown-trigger ${
+          active
+            ? "active"
+            : ""
+        }`}
+        onClick={
+          onToggle
+        }
+        aria-expanded={
+          open
+        }
+      >
+        {icon}
+
+        <span className="nav-item-label">
+          {label}
+        </span>
+
+        <ChevronDown
+          size={15}
+          className={`dropdown-chevron ${
+            open
+              ? "rotated"
+              : ""
+          }`}
+        />
+      </button>
+
+      <div
+        className={`sidebar-submenu ${
+          open
+            ? "visible"
+            : ""
+        }`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ========================================
+   REUSABLE SUBMENU LINK
+   ======================================== */
+
+function SubNavLink({
+  to,
+  label,
+}) {
+  return (
+    <NavLink
+      to={to}
+      className={({
+        isActive,
+      }) =>
+        `submenu-item ${
+          isActive
+            ? "submenu-item-active"
+            : ""
+        }`
+      }
+    >
+      <span className="submenu-dot" />
+
+      {label}
+    </NavLink>
   );
 }
 

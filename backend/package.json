@@ -2,24 +2,30 @@
   "name": "smart-industrial-erp-backend",
   "version": "1.0.0",
   "description": "Backend API for Smart Industrial ERP",
-  "main": "src/server.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test:auth": "node -e \"const http=require('http'); const fetch=(url,options)=>new Promise((resolve,reject)=>{const req=http.request(url, {method: options&&options.method||'GET', headers: options&&options.headers||{}}, (res)=>{let data=''; res.on('data', chunk=>data+=chunk); res.on('end', ()=>resolve({status:res.statusCode, body:data}));}); req.on('error', reject); if(options&&options.body){ req.write(options.body); } req.end();}); (async()=>{ const login = await fetch('http://localhost:5000/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({identifier:'admin', password:'Admin@123'})}); console.log('LOGIN', login.status, login.body); const me = await fetch('http://localhost:5000/api/auth/me', { headers: { Authorization: 'Bearer ' + JSON.parse(login.body).data.token } }); console.log('ME', me.status, me.body); })().catch((error)=>{ console.error(error); process.exit(1); });\""
   },
-  "keywords": [],
+  "keywords": [
+    "erp",
+    "express",
+    "mongodb",
+    "mongoose",
+    "jwt"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "express-rate-limit": "^8.6.2",
-    "helmet": "^8.3.0",
-    "jsonwebtoken": "^9.0.3",
-    "mongodb-memory-server": "^11.2.0",
-    "mongoose": "^9.9.2",
-    "multer": "^2.2.0"
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

@@ -48,6 +48,20 @@ app.use(errorHandler);
 const startServer = async () => {
   try {
     await connectDB();
+    const User = require('./models/User');
+    const adminExists = await User.findOne({ username: 'admin' });
+    if (!adminExists) {
+      await User.create({
+        fullName: 'System Administrator',
+        username: 'admin',
+        email: 'admin@company.com',
+        password: 'Admin@12345',
+        role: 'admin',
+        status: 'active'
+      });
+      console.log('Default admin user created.');
+    }
+
     app.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
     });
